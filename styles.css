@@ -198,7 +198,6 @@ h1,h2{ font-family: var(--font-display); font-weight: 500; margin:0; }
 
 
 
-
 /* ===== RELEASE BANNER (New Release — "October") ===== */
 /* Deep wine background (the site's --wine colour) so it reads differently from the gold "Upcoming Show" bar below it. */
 .release-banner{
@@ -269,13 +268,12 @@ h1,h2{ font-family: var(--font-display); font-weight: 500; margin:0; }
   display: flex; align-items: center; justify-content: center;
   flex-wrap: wrap; gap: 18px 40px;
   padding: clamp(36px, 5vw, 60px) var(--edge);
-  /* light dusty winter blue */
-  background: linear-gradient(90deg, #a6bdd2, #bccfdf 55%, #a6bdd2);
-  border-top: 1px solid rgba(28,39,51,.3);
-  border-bottom: 1px solid rgba(28,39,51,.3);
-  color: #1c2733;
+  background: var(--bg);                           /* same dark as the rest of the site */
+  border-top: 1px solid rgba(166,189,210,.3);      /* thin dusty-blue edges = the winter touch */
+  border-bottom: 1px solid rgba(166,189,210,.3);
+  color: var(--ivory, #f3ece0);
   font-family: var(--font-mono);
-  font-weight: 600;
+  font-weight: 500;
   font-size: clamp(1.1rem, 2.2vw, 1.6rem);
   letter-spacing: .06em; line-height: 1.5;
   text-align: center; text-decoration: none;
@@ -283,13 +281,13 @@ h1,h2{ font-family: var(--font-display); font-weight: 500; margin:0; }
 }
 .show-banner:hover,
 .show-banner:focus-visible{
-  background: linear-gradient(90deg, #b3c8db, #c8d8e6 55%, #b3c8db);
+  background: #16120f;
 }
-.show-banner:focus-visible{ outline: 2px solid #243445; outline-offset: -4px; }
+.show-banner:focus-visible{ outline: 2px solid #a6bdd2; outline-offset: -4px; }
 .show-badge{
   display: inline-flex; align-items: center; gap: 7px;
   padding: 5px 14px; border-radius: 999px;
-  background: #243445; color: #f3ece0;
+  background: #a6bdd2; color: #120e0c;
   font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: clamp(.74rem, 1.2vw, .9rem);
 }
 .show-dot{
