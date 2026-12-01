@@ -196,6 +196,71 @@ h1,h2{ font-family: var(--font-display); font-weight: 500; margin:0; }
 
 
 
+
+/* ===== RELEASE BANNER (New Release — "October") ===== */
+/* Deep wine background (the site's --wine colour) so it reads differently from the gold "Upcoming Show" bar below it. */
+.release-banner{
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 18px;
+  padding: clamp(44px, 6vw, 80px) var(--edge);
+  background: linear-gradient(135deg, #3b0f19 0%, #7a2331 50%, #3b0f19 100%);
+  border-top: 1px solid rgba(232,200,99,.5);
+  border-bottom: 1px solid rgba(232,200,99,.5);
+  color: var(--ivory, #f3ece0);
+}
+.release-badge{
+  display: inline-block;
+  padding: 8px 20px; border-radius: 999px;
+  background: #E8C863; color: #120e0c;
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-weight: 800; text-transform: uppercase;
+  letter-spacing: .16em; font-size: clamp(.85rem, 1.5vw, 1.1rem);
+}
+/* Same font as the "Violet Grace" title, at about half its size */
+.release-title{
+  margin: 0;
+  font-family: var(--font-display, "Fraunces", serif);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 5.5vw, 4.25rem);
+  line-height: 1; letter-spacing: -.01em;
+}
+.release-title a{
+  color: var(--ivory, #f3ece0); text-decoration: none;
+  border-bottom: 2px solid transparent; transition: border-color .25s ease, color .25s ease;
+}
+.release-title a:hover,
+.release-title a:focus-visible{ color: #E8C863; border-color: #E8C863; }
+.release-feat{
+  margin: 0;
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: clamp(.95rem, 1.6vw, 1.25rem); letter-spacing: .06em;
+  color: rgba(243,236,224,.9);
+}
+.release-links{
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
+  margin-top: 10px;
+}
+.release-btn{
+  display: inline-block; padding: 14px 26px; border-radius: 999px;
+  border: 1.5px solid #E8C863; color: #E8C863; text-decoration: none;
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+  font-size: clamp(.8rem, 1.2vw, .95rem);
+  transition: background .25s ease, color .25s ease;
+}
+.release-btn:hover,
+.release-btn:focus-visible{ background: rgba(232,200,99,.18); }
+.release-btn-primary{ background: #E8C863; color: #120e0c; }
+.release-btn-primary:hover,
+.release-btn-primary:focus-visible{ background: #f2d57a; }
+.release-banner a:focus-visible{ outline: 2px solid #E8C863; outline-offset: 4px; }
+@media (max-width: 480px){
+  .release-links{ flex-direction: column; align-items: stretch; width: 100%; max-width: 340px; }
+  .release-btn{ text-align: center; }
+}
+
+
+
 /* ===== SHOW BANNER ===== */
 /* Text size matches the "Past Performances" venue names; font style matches the hero "Actor · Music · Film" line. */
 .show-banner{
