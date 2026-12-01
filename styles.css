@@ -1,7 +1,7 @@
 /* ==========================================================================
    VIOLET GRACE — Portfolio
    Palette: theatre-dark warm charcoal + brushed gold + deep wine
-   Type: Fraunces (display) / Inter (UI) / JetBrains Mono (meta, labels)
+   Type: Fraunces (display) / Inter (UI) / Nunito (rounded secondary: labels, meta, buttons)
    ========================================================================== */
 
 :root{
@@ -15,7 +15,9 @@
 
   --font-display: "Fraunces", serif;
   --font-body:    "Inter", sans-serif;
-  --font-mono:    "JetBrains Mono", monospace;
+  --font-mono:    "Nunito", "Varela Round", system-ui, sans-serif;   /* rounded secondary font (variable name kept so nothing else has to change) */
+
+  --feature-size: clamp(2.8rem, 6.4vw, 5rem);   /* shared size for "October" and the "Live Set" line */
 
   --container: 1240px;
   --edge: clamp(24px, 6vw, 72px);
@@ -212,16 +214,16 @@ h1,h2{ font-family: var(--font-display); font-weight: 500; margin:0; }
   display: inline-block;
   padding: 8px 20px; border-radius: 999px;
   background: #E8C863; color: #120e0c;
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-family: var(--font-mono);
   font-weight: 800; text-transform: uppercase;
   letter-spacing: .16em; font-size: clamp(.85rem, 1.5vw, 1.1rem);
 }
-/* Same font as the "Violet Grace" title, at about half its size */
+/* Same font as the "Violet Grace" title; size is shared with the Live Set line (--feature-size) */
 .release-title{
   margin: 0;
   font-family: var(--font-display, "Fraunces", serif);
   font-weight: 600;
-  font-size: clamp(2.6rem, 5.5vw, 4.25rem);
+  font-size: var(--feature-size);
   line-height: 1; letter-spacing: -.01em;
 }
 .release-title a{
@@ -232,7 +234,7 @@ h1,h2{ font-family: var(--font-display); font-weight: 500; margin:0; }
 .release-title a:focus-visible{ color: #E8C863; border-color: #E8C863; }
 .release-feat{
   margin: 0;
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-family: var(--font-mono);
   font-size: clamp(.95rem, 1.6vw, 1.25rem); letter-spacing: .06em;
   color: rgba(243,236,224,.9);
 }
@@ -243,7 +245,7 @@ h1,h2{ font-family: var(--font-display); font-weight: 500; margin:0; }
 .release-btn{
   display: inline-block; padding: 14px 26px; border-radius: 999px;
   border: 1.5px solid #E8C863; color: #E8C863; text-decoration: none;
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-family: var(--font-mono);
   font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
   font-size: clamp(.8rem, 1.2vw, .95rem);
   transition: background .25s ease, color .25s ease;
@@ -267,11 +269,13 @@ h1,h2{ font-family: var(--font-display); font-weight: 500; margin:0; }
   display: flex; align-items: center; justify-content: center;
   flex-wrap: wrap; gap: 18px 40px;
   padding: clamp(36px, 5vw, 60px) var(--edge);
-  background: linear-gradient(90deg, rgba(232,200,99,.16), rgba(232,200,99,.07) 55%, rgba(232,200,99,.16));
-  border-top: 1px solid rgba(232,200,99,.5);
-  border-bottom: 1px solid rgba(232,200,99,.5);
-  color: var(--ivory, #f3ece0);
-  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  /* light dusty winter blue */
+  background: linear-gradient(90deg, #a6bdd2, #bccfdf 55%, #a6bdd2);
+  border-top: 1px solid rgba(28,39,51,.3);
+  border-bottom: 1px solid rgba(28,39,51,.3);
+  color: #1c2733;
+  font-family: var(--font-mono);
+  font-weight: 600;
   font-size: clamp(1.1rem, 2.2vw, 1.6rem);
   letter-spacing: .06em; line-height: 1.5;
   text-align: center; text-decoration: none;
@@ -279,14 +283,14 @@ h1,h2{ font-family: var(--font-display); font-weight: 500; margin:0; }
 }
 .show-banner:hover,
 .show-banner:focus-visible{
-  background: linear-gradient(90deg, rgba(232,200,99,.26), rgba(232,200,99,.14) 55%, rgba(232,200,99,.26));
+  background: linear-gradient(90deg, #b3c8db, #c8d8e6 55%, #b3c8db);
 }
-.show-banner:focus-visible{ outline: 2px solid #E8C863; outline-offset: -4px; }
+.show-banner:focus-visible{ outline: 2px solid #243445; outline-offset: -4px; }
 .show-badge{
   display: inline-flex; align-items: center; gap: 7px;
   padding: 5px 14px; border-radius: 999px;
-  background: #E8C863; color: #120e0c;
-  font-weight: 600; text-transform: uppercase; letter-spacing: .1em; font-size: clamp(.74rem, 1.2vw, .9rem);
+  background: #243445; color: #f3ece0;
+  font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: clamp(.74rem, 1.2vw, .9rem);
 }
 .show-dot{
   width: 7px; height: 7px; border-radius: 50%; background: #B3261E;
@@ -294,11 +298,19 @@ h1,h2{ font-family: var(--font-display); font-weight: 500; margin:0; }
 }
 @keyframes show-pulse{ 0%,100%{ opacity: 1; transform: scale(1); } 50%{ opacity: .35; transform: scale(.8); } }
 .show-text{ text-wrap: balance; }
-.show-text strong{ color: #E8C863; font-weight: 600; }
-.show-sep{ color: rgba(232,200,99,.6); margin: 0 2px; }
+.show-text strong{
+  /* "Live Set" line: same font and size as "October" */
+  display: block; margin-bottom: 6px;
+  color: #1c2733;
+  font-family: var(--font-display, "Fraunces", serif);
+  font-weight: 600;
+  font-size: var(--feature-size);
+  line-height: 1.05; letter-spacing: -.01em;
+}
+.show-sep{ color: rgba(28,39,51,.6); margin: 0 2px; }
 .show-cta{
-  color: #E8C863; text-transform: uppercase; letter-spacing: .1em; font-size: clamp(.9rem, 1.4vw, 1.1rem);
-  border-bottom: 1px solid rgba(232,200,99,.6); padding-bottom: 2px; white-space: nowrap;
+  color: #243445; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: clamp(.9rem, 1.4vw, 1.1rem);
+  border-bottom: 1px solid rgba(36,52,69,.6); padding-bottom: 2px; white-space: nowrap;
 }
 
 /* Tablet + desktop: badge and Details arrow share the top row, show details sit underneath */
