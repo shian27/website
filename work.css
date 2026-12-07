@@ -1,19 +1,21 @@
+rk
+ · CSS
 /* ==========================================================================
    VIOLET GRACE — Client Work
    Mobile-first: base rules target phones; larger screens are additive.
-
+ 
    THEME: bright/modern — warm cream background, deep espresso text,
    amber-gold + terracotta accents. Same fonts and layout as before.
    Note: the --ivory variable name is kept for compatibility with the rest
    of the file, but it now holds the DARK text color (not a light color).
    The lightbox stays intentionally dark (cinema-style) even on this bright
    theme, so it has its own --lb-* text colors, defined separately.
-
+ 
    LAYOUT: the case-study storyboard and the content library used to be
    horizontal-scroll carousels. Both are now responsive grids — 1 column
    on phones, more columns as the screen widens — no scrolling required.
    ========================================================================== */
-
+ 
 :root{
   --bg:        #FAF6EF;
   --bg-alt:    #F1E9DA;
@@ -22,21 +24,21 @@
   --wine:      #C1573F;
   --muted:     #8A7A68;
   --line:      rgba(36,28,21,0.12);
-
+ 
   /* Lightbox-only text colors — the lightbox stays dark on purpose */
   --lb-text:   #F5EFE4;
   --lb-muted:  #C9BEAE;
-
+ 
   --font-display: "Fraunces", serif;
   --font-body:    "Inter", sans-serif;
-  --font-mono:    "JetBrains Mono", monospace;
-
+  --font-mono:    "Inter", sans-serif;      /* the one secondary font: same as the body text (variable name kept so nothing else changes) */
+ 
   --edge: 20px;
 }
-
+ 
 *{ box-sizing: border-box; }
 html{ scroll-behavior: smooth; }
-
+ 
 body{
   margin:0;
   background: var(--bg);
@@ -45,21 +47,25 @@ body{
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-
+ 
 a{ color: inherit; text-decoration: none; }
 ul, ol{ list-style: none; margin:0; padding:0; }
-h1,h2,h3{ font-family: var(--font-display); font-weight: 500; margin:0; }
+h1,h2,h3{ font-family: var(--font-display); font-weight: 600; margin:0; }
+/* Rounder, slightly bolder headings: Fraunces "SOFT" axis softens the corners (falls back gracefully to normal Fraunces) */
+h1,h2,h3,.logo,.mobile-menu a,.card-title,.result-value,.connect-title,#lightboxTitle{
+  font-variation-settings: "SOFT" 100;
+}
 img, video{ max-width: 100%; display:block; }
 button{ font-family: inherit; }
-
+ 
 .grain{ display:none; }
-
+ 
 .section-label{
   font-family: var(--font-mono);
   font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
   color: var(--gold); margin: 0 0 10px;
 }
-
+ 
 /* ===== reveal-on-scroll ===== */
 .reveal{
   opacity:0; transform: translateY(16px);
@@ -70,7 +76,7 @@ button{ font-family: inherit; }
 @media (prefers-reduced-motion: reduce){
   .reveal{ opacity:1; transform:none; transition:none; }
 }
-
+ 
 /* ===== HEADER ===== */
 .site-header{
   position: sticky; top:0; left:0; right:0; z-index: 60;
@@ -84,13 +90,13 @@ button{ font-family: inherit; }
 .logo-dot{ color: var(--gold); }
 .main-nav{ display:none; }
 .header-socials{ display:none; }
-
+ 
 .nav-toggle{
   width:32px; height:20px; background:none; border:0; cursor:pointer;
   display:flex; flex-direction:column; justify-content:space-between; padding:0;
 }
 .nav-toggle span{ height:1px; width:100%; background: var(--ivory); }
-
+ 
 .mobile-menu{
   position: fixed; inset:0; background: var(--bg); z-index: 70;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap: 24px;
@@ -105,7 +111,7 @@ button{ font-family: inherit; }
   color: var(--ivory); font-family: var(--font-mono); font-size:.8rem; letter-spacing:.05em;
 }
 .mobile-socials{ display:flex; gap:16px; margin-top: 6px; font-family: var(--font-mono); font-size:.75rem; color: var(--muted); }
-
+ 
 /* ===== HERO ===== */
 .hero-simple{ padding: 56px var(--edge) 44px; }
 .hero-simple-title{
@@ -118,13 +124,13 @@ button{ font-family: inherit; }
 }
 .hero-simple-actions{ display:flex; flex-direction:column; gap: 12px; margin-top: 28px; }
 .btn{
-  display:inline-block; text-align:center; padding: 14px 22px;
+  display:inline-block; text-align:center; padding: 14px 22px; font-weight: 600;
   font-family: var(--font-mono); font-size:.78rem; letter-spacing:.04em; text-transform:uppercase;
   border-radius: 999px; border: 1px solid var(--line);
 }
 .btn-primary{ background: var(--gold); color: var(--ivory); border-color: var(--gold); }
 .btn-ghost{ color: var(--ivory); }
-
+ 
 /* ===== MARQUEE ===== */
 .marquee{
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -137,7 +143,7 @@ button{ font-family: inherit; }
 }
 @keyframes marquee{ from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce){ .marquee-track{ animation: none; } }
-
+ 
 /* ===== ABOUT + PILLARS ===== */
 .about-strip{ padding: 56px var(--edge); border-top: 1px solid var(--line); }
 .about-text{
@@ -150,12 +156,12 @@ button{ font-family: inherit; }
 .pillar-index{ font-family: var(--font-mono); font-size:.72rem; color: var(--gold); }
 .pillar h3{ font-size: 1.3rem; margin: 10px 0 8px; }
 .pillar p{ font-size:.92rem; color: var(--muted); line-height:1.5; margin:0; max-width: 42ch; }
-
+ 
 /* ===== CASE STUDY / STORYBOARD — now a grid, not a scroller ===== */
 .case-study{ padding: 56px var(--edge) 40px; border-top: 1px solid var(--line); }
 .case-heading h2{ font-size: clamp(2rem, 8vw, 2.8rem); margin: 8px 0 14px; }
 .case-sub{ font-size: .95rem; color: var(--muted); max-width: 56ch; line-height:1.55; }
-
+ 
 .storyboard{
   display: grid;
   grid-template-columns: 1fr;
@@ -166,7 +172,7 @@ button{ font-family: inherit; }
   background: var(--bg-alt); border: 1px solid var(--line);
   padding: 22px 20px 24px;
 }
-
+ 
 .story-media{
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -182,7 +188,7 @@ button{ font-family: inherit; }
   object-fit: cover;
   display: block;
 }
-
+ 
 .story-num{ font-family: var(--font-mono); font-size: .95rem; color: var(--gold); }
 .story-stage{
   display:block; font-family: var(--font-mono); font-size:.66rem; letter-spacing:.1em;
@@ -190,7 +196,7 @@ button{ font-family: inherit; }
 }
 .story-frame h3{ font-size: 1.15rem; margin: 0 0 8px; }
 .story-frame p{ font-size:.88rem; color: var(--muted); line-height:1.5; margin:0; }
-
+ 
 .results-grid{
   display:grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line);
   margin-top: 40px;
@@ -202,11 +208,11 @@ button{ font-family: inherit; }
 .result-value[data-placeholder="true"]{ color: var(--muted); font-style: italic; font-size: 1rem; }
 .result-label{ font-family: var(--font-mono); font-size:.7rem; color: var(--muted); text-transform:uppercase; letter-spacing:.05em; }
 .results-note{ font-family: var(--font-mono); font-size:.72rem; color: var(--muted); margin-top: 16px; }
-
+ 
 /* ===== CONTENT LIBRARY — now a grid, not a scroller ===== */
 .library{ padding: 56px var(--edge) 60px; border-top: 1px solid var(--line); }
 .library-heading h2{ font-size: clamp(2rem, 8vw, 2.8rem); margin-top: 8px; }
-
+ 
 .library-controls{ margin-top: 30px; display:flex; flex-direction:column; gap: 18px; }
 .search-wrap input{
   width:100%; background: var(--bg-alt); border: 1px solid var(--line); color: var(--ivory);
@@ -214,32 +220,33 @@ button{ font-family: inherit; }
 }
 .search-wrap input::placeholder{ color: var(--muted); }
 .search-wrap input:focus{ outline: 1px solid var(--gold); border-color: var(--gold); }
-
+ 
 .filter-group-label{
   display:block; font-family: var(--font-mono); font-size:.68rem; text-transform:uppercase;
   letter-spacing:.1em; color: var(--muted); margin-bottom: 8px;
 }
 .chips{ display:flex; gap: 8px; overflow-x:auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
 .chip{
+  font-weight: 500;
   flex: 0 0 auto; background: transparent; border: 1px solid var(--line); color: var(--muted);
   font-family: var(--font-mono); font-size:.74rem; letter-spacing:.03em;
   padding: 8px 14px; border-radius: 999px; cursor:pointer; white-space:nowrap;
   transition: border-color .2s, color .2s, background .2s;
 }
 .chip.is-active{ border-color: var(--gold); color: var(--ivory); background: var(--gold); }
-
+ 
 .library-count{ font-family: var(--font-mono); font-size:.72rem; color: var(--muted); margin: 18px 0 0; }
-
+ 
 .carousel{
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
   margin-top: 18px;
 }
-
+ 
 .carousel-wrap{ position:relative; }
 .carousel-arrow{ display:none; }
-
+ 
 /* Default view: a swipeable row. Phones show 1 card (with a peek of the next),
    tablets 2, desktop 3. Swipe, scroll or use the arrows to see them all. */
 .carousel.is-carousel{
@@ -249,7 +256,7 @@ button{ font-family: inherit; }
 }
 .carousel.is-carousel::-webkit-scrollbar{ display:none; }
 .carousel.is-carousel .card{ flex: 0 0 82%; scroll-snap-align: start; }
-
+ 
 .card{
   background: var(--bg-alt); border: 1px solid var(--line); overflow:hidden;
   cursor: pointer; display:flex; flex-direction:column;
@@ -288,17 +295,17 @@ button{ font-family: inherit; }
   font-family: var(--font-mono); font-size:.62rem; color: var(--muted); border:1px solid var(--line);
   padding: 3px 8px; border-radius: 999px; text-transform:uppercase; letter-spacing:.03em;
 }
-
+ 
 .library-empty{
   font-family: var(--font-mono); font-size:.85rem; color: var(--muted); margin-top: 24px;
 }
-
+ 
 /* Button to the finished Equity Library (same .btn .btn-primary look as the hero buttons) */
 .case-cta{ display:flex; flex-direction:column; align-items:flex-start; gap: 16px; margin-top: 44px; }
 .case-cta-text{ margin:0; font-size:.95rem; line-height:1.55; color: var(--muted); max-width: 56ch; }
 .case-cta-text strong{ color: var(--ivory); font-weight: 500; }
 .case-cta .btn{ align-self: stretch; }
-
+ 
 /* ===== CONNECT ===== */
 .connect{ text-align:center; padding: 70px var(--edge) 56px; border-top: 1px solid var(--line); }
 .connect-title{ font-size: clamp(2.2rem, 12vw, 3.6rem); font-style: italic; }
@@ -306,13 +313,13 @@ button{ font-family: inherit; }
   display:inline-block; margin-top: 20px; font-family: var(--font-mono); font-size:.88rem;
   border-bottom: 1px solid var(--gold); padding-bottom: 3px;
 }
-
+ 
 /* ===== FOOTER ===== */
 .site-footer{
   display:flex; flex-direction:column; gap: 10px; padding: 24px var(--edge) 32px;
   font-family: var(--font-mono); font-size:.7rem; color: var(--muted);
 }
-
+ 
 /* ===== LIGHTBOX ===== */
 /* Deliberately kept dark even though the site theme is now bright — a
    dark "cinema mode" frame makes video read clearly, and gives vertical
@@ -325,7 +332,7 @@ button{ font-family: inherit; }
 .lightbox.open{ opacity:1; pointer-events:auto; }
 .lightbox-backdrop{ position:absolute; inset:0; background: rgba(8,6,5,.95); }
 .lightbox-panel{ position:relative; z-index:2; width: 92vw; max-width: 720px; }
-
+ 
 .lightbox-media-frame{
   background:#000;
   border-radius: 10px;
@@ -339,7 +346,7 @@ button{ font-family: inherit; }
 /* The author's display rules below would otherwise override the HTML `hidden`
    attribute, leaving all three (video, YouTube, image) showing side by side. */
 .lightbox-media[hidden]{ display:none !important; }
-
+ 
 video.lightbox-media,
 img.lightbox-media{
   max-width: 100%;
@@ -358,16 +365,16 @@ iframe.lightbox-media{
   border: 0;
   display: block;
 }
-
+ 
 .lightbox-close{
   position:absolute; top:-42px; right:0; background:none; border:0; color: var(--lb-text);
   font-family: var(--font-mono); font-size:.78rem; cursor:pointer;
 }
 .lightbox-info{ display:flex; justify-content:space-between; margin-top: 12px; font-family: var(--font-mono); font-size:.72rem; color: var(--lb-muted); }
 #lightboxTitle{ color: var(--lb-text); font-family: var(--font-display); font-size: 1rem; }
-
+ 
 a:focus-visible, button:focus-visible, .card:focus-visible{ outline: 1px solid var(--gold); outline-offset: 3px; }
-
+ 
 /* ==========================================================================
    PROGRESSIVE ENHANCEMENT — larger screens
    ========================================================================== */
@@ -379,20 +386,20 @@ a:focus-visible, button:focus-visible, .card:focus-visible{ outline: 1px solid v
   .pillars{ flex-direction: row; }
   .pillar{ flex: 1; padding: 32px 28px; }
   .results-grid{ grid-template-columns: repeat(4, 1fr); }
-
+ 
   .storyboard{ grid-template-columns: repeat(2, 1fr); }
   .case-cta .btn{ align-self: flex-start; }
   .carousel:not(.is-carousel){ grid-template-columns: repeat(2, 1fr); }
   .carousel.is-carousel .card{ flex: 0 0 calc((100% - 16px) / 2); }
 }
-
+ 
 @media (min-width: 900px){
   .main-nav{ display:flex; gap: 30px; font-size:.86rem; }
   .header-socials{ display:flex; gap:18px; font-family: var(--font-mono); font-size:.78rem; }
   .header-socials a{ opacity:.75; transition: opacity .2s; }
   .header-socials a:hover{ opacity:1; }
   .nav-toggle{ display:none; }
-
+ 
   .carousel:not(.is-carousel){ grid-template-columns: repeat(3, 1fr); }
   .carousel.is-carousel .card{ flex: 0 0 calc((100% - 32px) / 3); }
   .carousel-arrow{
@@ -407,22 +414,22 @@ a:focus-visible, button:focus-visible, .card:focus-visible{ outline: 1px solid v
   .carousel-wrap.no-carousel .carousel-arrow{ display:none; }
   .site-header{ position: fixed; background: transparent; border:0; padding: 14px 40px; }
   body{ padding-top: 0; }
-
+ 
   .hero-simple{ max-width: 1240px; margin: 0 auto; padding-top: 150px; }
   .about-strip, .case-study, .library, .connect{ max-width: 1240px; margin: 0 auto; }
-
+ 
   .main-nav a{ position:relative; padding-bottom:3px; }
   .main-nav a::after{ content:""; position:absolute; left:0; right:100%; bottom:0; height:1px; background: currentColor; transition: right .3s; }
   .main-nav a:hover::after{ right:0; }
   .main-nav a.active{ color: var(--gold); }
-
+ 
   .library-controls{ flex-direction:row; align-items:flex-end; flex-wrap:wrap; gap: 28px; }
   .search-wrap{ flex: 1 1 240px; }
-
+ 
   .card-media:hover .card-play,
   .card-media:focus-within .card-play{ opacity: 0; }
 }
-
+ 
 @media (min-width: 1200px){
   .storyboard{ grid-template-columns: repeat(3, 1fr); }
 }
