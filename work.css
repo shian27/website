@@ -27,7 +27,7 @@
   --lb-text:   #F5EFE4;
   --lb-muted:  #C9BEAE;
 
-  --font-display: "dunkel-serif-display-exp", Georgia, serif;          /* Quincy CF — use at weight 800 (Black) */
+  --font-display: "expo-serif-pro", Georgia, serif;          /* Quincy CF — use at weight 800 (Black) */
   --font-body:    "articulat-cf", system-ui, sans-serif;  /* Articulat CF — Extra Light is weight 400 */
   --font-mono:    "articulat-cf", system-ui, sans-serif;  /* secondary font = same as the body text (variable name kept so nothing else changes) */
 
