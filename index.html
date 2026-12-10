@@ -16,9 +16,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Violet Grace — Actor · Music · Film</title>
 <meta name="description" content="Violet Grace — Actor, musician, and film artist. Watch the reel, upcoming releases, and live performances.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&amp;family=Inter:wght@400;500;600&amp;family=Nunito:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Adobe Fonts project (Quincy CF headings + Articulat CF everything else) — same as work.html -->
+<script>
+  (function(d) {
+    var config = {
+      kitId: 'nxg6mik',
+      scriptTimeout: 3000,
+      async: true
+    },
+    h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+  })(document);
+</script>
 <link rel="stylesheet" href="styles.css">
 <style>
   /* Soft visible yellow for the Jade Music Festival 2026 link — matches the
@@ -49,9 +57,7 @@
   <a href="#top" class="logo">VG<span class="logo-dot">.</span></a>
 
   <nav class="main-nav" aria-label="Primary">
-    <a href="#reel">Reel</a>
     <a href="#performances">Performances</a>
-    <a href="#credits">Credits</a>
     <a href="#connect">Stay in touch</a>
   </nav>
 
@@ -69,9 +75,7 @@
 <!-- Mobile menu -->
 <div class="mobile-menu" id="mobileMenu">
   <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">Close ✕</button>
-  <a href="#reel">Reel</a>
   <a href="#performances">Performances</a>
-  <a href="#credits">Credits</a>
   <a href="#connect">Stay in touch</a>
 </div>
 
