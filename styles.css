@@ -50,9 +50,9 @@ body{
 
 a{ color: inherit; text-decoration: none; }
 ul{ list-style: none; margin:0; padding:0; }
-h1,h2{ font-family: var(--font-display); font-weight: 200; margin:0; }   /* Quincy CF */
+h1,h2{ font-family: var(--font-display); font-weight: 100; margin:0; }   /* Quincy CF */
 /* Other display-font (Quincy) elements */
-.logo, .mobile-menu > a, .frame-title, .timeline-venue, .credit-title, #lightboxTitle{ font-weight: 300; }
+.logo, .mobile-menu > a, .frame-title, .timeline-venue, .credit-title, #lightboxTitle{ font-weight: 100; }
 
 /* subtle film grain over everything */
 .grain{
@@ -237,7 +237,7 @@ h1,h2{ font-family: var(--font-display); font-weight: 200; margin:0; }   /* Quin
 .release-title{
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 200;
+  font-weight: 100;
   font-size: var(--feature-size);
   line-height: 1; letter-spacing: -.01em;
 }
@@ -318,7 +318,7 @@ h1,h2{ font-family: var(--font-display); font-weight: 200; margin:0; }   /* Quin
   display: block; margin-bottom: 6px;
   color: #1c2733;
   font-family: var(--font-display);
-  font-weight: 200;
+  font-weight: 100;
   font-size: var(--show-title-size);
   line-height: 1.05; letter-spacing: -.01em;
 }
