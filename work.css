@@ -118,7 +118,7 @@ button{ font-family: inherit; }
   line-height: .96; letter-spacing: -.01em;
 }
 .hero-simple-sub{
-  font-family: var(--font-body); font-size: .98rem; line-height:1.55;
+  font-family: var(--font-body); font-weight: 400; font-size: .98rem; line-height:1.55;
   color: var(--muted); max-width: 46ch; margin-top: 18px;
 }
 .hero-simple-actions{ display:flex; flex-direction:column; gap: 12px; margin-top: 28px; }
@@ -146,7 +146,7 @@ button{ font-family: inherit; }
 /* ===== ABOUT + PILLARS ===== */
 .about-strip{ padding: 56px var(--edge); border-top: 1px solid var(--line); }
 .about-text{
-  font-family: var(--font-body); font-weight: 600;
+  font-family: var(--font-body); font-weight: 400;
   font-size: clamp(1.2rem, 5vw, 1.5rem); line-height: 1.45;
   max-width: 66ch;
 }
