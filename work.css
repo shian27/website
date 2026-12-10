@@ -49,11 +49,11 @@ body{
 
 a{ color: inherit; text-decoration: none; }
 ul, ol{ list-style: none; margin:0; padding:0; }
-h1,h2,h3{ font-family: var(--font-display); font-weight: 200; margin:0; }   /* Quincy CF Black */
+h1,h2,h3{ font-family: var(--font-display); font-weight: 300; margin:0; }   /* Quincy CF Black */
 /* Only Extra Light is loaded for Articulat, so keep <strong> from being faux-bolded */
 strong{ font-weight: inherit; }
 /* Other display-font elements use Quincy CF Black too */
-.logo, .mobile-menu a, .card-title, .result-value, #lightboxTitle{ font-weight: 200; }
+.logo, .mobile-menu a, .card-title, .result-value, #lightboxTitle{ font-weight: 300; }
 img, video{ max-width: 100%; display:block; }
 button{ font-family: inherit; }
 
