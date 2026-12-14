@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#131315">
+<title>Client Work — Violet Grace | Marketing and Social Media</title>
+<meta name="description" content="Violet Grace's client work: social video, educational content and strategy from conception to publishing and tracking.">
+
+<!-- Poppins: one bold, modern sans-serif for the whole page (replaces the Adobe Fonts kit on this page) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+
+<link rel="stylesheet" href="/work2.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="/work2.html" class="logo">VG<span class="logo-dot">.</span></a>
+
+  <nav class="main-nav" aria-label="Primary">
+    <a href="/work2.html">Home</a>
+    <a href="/work2.html" class="active">Work</a>
+    <a href="#study">Case Study</a>
+    <a href="#library">Library</a>
+  </nav>
+
+  <div class="header-socials">
+    <a href="https://www.linkedin.com/in/violet-shian-grace/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+
+  <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">Close ✕</button>
+  <a href="/work2.html">Home</a>
+  <a href="/work2.html">Work</a>
+  <a href="#study">Case Study</a>
+  <a href="#library">Library</a>
+  <div class="mobile-socials">
+    <a href="https://www.linkedin.com/in/violet-shian-grace/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</div>
+
+
+<!-- ================= HERO: title, About text, large intro image ================= -->
+<section class="hero" id="top">
+  <h1 class="hero-title reveal"><span>Filmmaker-</span><span>Marketer</span></h1>
+
+  <p class="hero-about reveal" style="--d:.08s">
+    Award-winning filmmaker specializing in storytelling, digital marketing, and managing campaigns from start to finish. She holds a BFA in Film Production from York University with experience in Art Direction and Direction for Film and TV. Studying Marketing Management at the British Columbia Institute of Technology.
+  </p>
+
+  <!--
+    LARGE PLACEHOLDER IMAGE
+    To use your own photo, change the src below to your image URL, e.g.
+    src="https://d2xzwkti23clo4.cloudfront.net/videos/hero.jpg"
+    (Keep it a wide, landscape photo, ideally 2400px wide or more.)
+  -->
+  <figure class="hero-image reveal" style="--d:.14s">
+    <img
+      src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23303238'/%3E%3Cstop offset='.55' stop-color='%23202125'/%3E%3Cstop offset='1' stop-color='%2314151a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23g)'/%3E%3Ctext x='800' y='440' fill='%23ffffff' fill-opacity='.55' font-family='Arial,Helvetica,sans-serif' font-size='34' font-weight='700' letter-spacing='6' text-anchor='middle'%3EPLACEHOLDER IMAGE%3C/text%3E%3Ctext x='800' y='490' fill='%23ffffff' fill-opacity='.35' font-family='Arial,Helvetica,sans-serif' font-size='22' letter-spacing='3' text-anchor='middle'%3EREPLACE WITH YOUR HERO PHOTO%3C/text%3E%3C/svg%3E"
+      alt="Large placeholder image for the portfolio introduction" width="1600" height="900" decoding="async">
+  </figure>
+
+  <p class="hero-tagline reveal">I shoot content and plan strategies so you don&#39;t have to.</p>
+  <div class="hero-actions reveal" style="--d:.08s">
+    <a href="#study" class="btn btn-primary">See a project start to finish</a>
+    <a href="#library" class="btn btn-ghost">Browse the work</a>
+  </div>
+</section>
+
+
+<!-- ================= OUR SERVICES (the portfolio) ================= -->
+<section class="library" id="library">
+  <div class="section-heading">
+    <h2 class="reveal">Our Services</h2>
+    <p class="section-sub reveal">Personal &amp; work projects</p>
+  </div>
+
+  <div class="library-controls reveal">
+    <div class="search-wrap">
+      <input type="search" id="librarySearch" placeholder="Search by title or client…" aria-label="Search content library">
+    </div>
+
+    <div class="filter-group" role="group" aria-label="Filter by type">
+      <span class="filter-group-label">Type</span>
+      <div class="chips" id="typeChips">
+        <button class="chip is-active" data-filter-type="all">All</button>
+        <button class="chip" data-filter-type="social">Social Media Content</button>
+        <button class="chip" data-filter-type="video">Videography / Editing</button>
+        <button class="chip" data-filter-type="design">Graphic Design</button>
+      </div>
+    </div>
+
+    <div class="filter-group" role="group" aria-label="Filter by subject">
+      <span class="filter-group-label">Subject</span>
+      <div class="chips" id="subjectChips">
+        <button class="chip is-active" data-filter-subject="all">All</button>
+        <button class="chip" data-filter-subject="promotional">Promotional</button>
+        <button class="chip" data-filter-subject="film">Film</button>
+        <button class="chip" data-filter-subject="educational">Educational Videos</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="library-count" id="libraryCount" aria-live="polite"></p>
+
+  <!-- 3 projects per page: 3 across on desktop, 3 stacked on mobile -->
+  <div class="grid" id="grid"></div>
+
+  <nav class="pager" id="pager" aria-label="Portfolio pages"></nav>
+
+  <p class="library-empty" id="libraryEmpty" hidden>No work matches those filters yet — try clearing one.</p>
+</section>
+
+
+<!-- ================= PROJECT PROCESS: 4 steps, 4 images ================= -->
+<section class="case-study" id="study">
+  <div class="section-heading">
+    <p class="section-label reveal">Project</p>
+    <h2 class="reveal">Video Resource Database for Help A Girl Out</h2>
+    <p class="section-sub reveal">
+      How I built a 40-video resource database called The Equity Library for <strong>Help A Girl Out Canada</strong> from start to finish.
+    </p>
+  </div>
+
+  <ol class="steps" id="storyboard">
+    <li class="step reveal">
+      <div class="step-media">
+        <img src="https://d2xzwkti23clo4.cloudfront.net/videos/demo1.png" alt="Strategy" loading="lazy" decoding="async">
+      </div>
+      <div class="step-card">
+        <span class="step-num">01 · Strategy</span>
+        <h3>I understood the goals and audience</h3>
+        <p>With the Founder, I set the campaign objectives and aligned them with stakeholder and funder goals, the target audience, timeline, platforms and formats.</p>
+      </div>
+    </li>
+
+    <li class="step reveal" style="--d:.06s">
+      <div class="step-media">
+        <img src="https://d2xzwkti23clo4.cloudfront.net/videos/demo3.png" alt="Production" loading="lazy" decoding="async">
+      </div>
+      <div class="step-card">
+        <span class="step-num">02 · Production</span>
+        <h3>Organized and filmed</h3>
+        <p>I coordinated talent and influencers, including doctors and community leaders, and filmed them interview-style at the Help A Girl Out Canada office.</p>
+      </div>
+    </li>
+
+    <li class="step reveal" style="--d:.06s">
+      <div class="step-media">
+        <img src="https://d2xzwkti23clo4.cloudfront.net/videos/demo4.png" alt="Editing and design" loading="lazy" decoding="async">
+      </div>
+      <div class="step-card">
+        <span class="step-num">03 · Editing &amp; Design</span>
+        <h3>Post-Production</h3>
+        <p>I edited, coloured and added music to multiple videos a week to hit posting deadlines, with weekly review sessions with our Founder.</p>
+      </div>
+    </li>
+
+    <li class="step reveal" style="--d:.12s">
+      <div class="step-media">
+        <img src="https://d2xzwkti23clo4.cloudfront.net/videos/demo6.png" alt="Analyzed results" loading="lazy" decoding="async">
+      </div>
+      <div class="step-card">
+        <span class="step-num">04 · Analyzed Results</span>
+        <h3>Measured &amp; learned</h3>
+        <p>I tracked performance against the original goal and shared feedback with our team. We surpassed our targets: a 3.7% CTR and 33K views in the first 2 weeks.</p>
+      </div>
+    </li>
+  </ol>
+
+  <!-- Link to the finished Equity Library -->
+  <div class="case-cta reveal">
+    <p class="case-cta-text">See the final product and watch the videos I created for Help A Girl Out at <strong>theequitylibrary.ca</strong>.</p>
+    <a class="btn btn-primary" href="https://theequitylibrary.ca/" target="_blank" rel="noopener">View the final product ↗</a>
+  </div>
+</section>
+
+
+<section class="connect">
+  <p class="section-label reveal">Let's</p>
+  <h2 class="connect-title reveal">Work Together</h2>
+  <a class="connect-link reveal" href="https://www.linkedin.com/in/violet-shian-grace/" target="_blank" rel="noopener">Say hello on LinkedIn ↗</a>
+</section>
+
+<footer class="site-footer">
+  <span>© 2026 Violet Grace</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+  <div class="lightbox-panel">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">Close ✕</button>
+    <div class="lightbox-media-frame">
+      <video class="lightbox-media" id="lightboxVideo" controls playsinline hidden></video>
+      <iframe class="lightbox-media" id="lightboxIframe" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen hidden></iframe>
+      <img class="lightbox-media" id="lightboxImage" alt="" hidden loading="eager">
+    </div>
+    <div class="lightbox-info">
+      <span id="lightboxTitle"></span>
+      <span id="lightboxMeta"></span>
+    </div>
+  </div>
+</div>
+
+<script src="/work2.js"></script>
+</body>
+</html>
