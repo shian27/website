@@ -4,18 +4,19 @@
    MOBILE-FIRST: base rules are for phones; larger screens are additive.
 
    Layout summary
-   - Page edge margin: --edge (about 7% of the screen width, 22px minimum)
-   - Portfolio: every video/image keeps its own aspect ratio, laid out in even rows
-   - Project process: 4 steps / 4 images (uncropped), overlapping text cards
+   - Page edge margin: --edge (about 10% of the screen width, 32px minimum)
+   - Sections: Hero, Resume, Case, Videography, Contact
+   - Videography: horizontal showcase, 3 videos visible at a time, each at its own aspect ratio
+   - Case: 4 steps with small, uncropped images
    - The expanded viewer opens at the same aspect ratio as the item
 
    To change the font later, edit --font below.
    ========================================================================== */
 
 :root{
-  --bg:        #131315;   /* space grey */
-  --bg-alt:    #1b1c1f;
-  --card:      #222326;
+  --bg:        #0d0d0f;   /* dark space grey */
+  --bg-alt:    #141416;
+  --card:      #1a1b1e;
   --ink:       #F4F4F2;   /* main text */
   --soft:      #CFD0D4;   /* paragraph text */
   --muted:     #9B9DA4;
@@ -25,7 +26,7 @@
 
   --font: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --edge: clamp(22px, 7vw, 120px);   /* left/right page margin */
+  --edge: clamp(32px, 10vw, 200px);  /* left/right page margin: more blank space */
   --radius: 6px;
 }
 
@@ -74,7 +75,7 @@ button{ font-family: inherit; }
   position: sticky; top:0; z-index: 60;
   display:flex; align-items:center; justify-content:space-between;
   padding: 10px var(--edge);
-  background: rgba(19,19,21,.88);
+  background: rgba(13,13,15,.88);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
@@ -105,36 +106,25 @@ button{ font-family: inherit; }
 }
 .mobile-socials{ display:flex; gap:16px; margin-top: 6px; font-size:.78rem; color: var(--muted); }
 
-/* ===== HERO ===== */
-.hero{ padding: 56px var(--edge) 48px; }
-
-.hero-title{
-  font-size: clamp(2.5rem, 13.4vw, 5rem);   /* two lines on phones */
-  line-height: .98; letter-spacing: -.04em; font-weight: 700;
+/* ===== HERO (photo left, text right on desktop) ===== */
+.hero{
+  padding: 64px var(--edge) 72px;
+  display:grid; grid-template-columns: minmax(0,1fr); gap: 36px; justify-items:center; align-items:center;
 }
-.hero-title span{ display:block; }
-
-.hero-about{
-  max-width: 62ch; margin: 24px auto 0;
-  font-size: clamp(.95rem, 3.6vw, 1.15rem); line-height: 1.65;
-  color: var(--soft); font-weight: 400;
-  padding: 0 6px;
+.hero-photo{ width: min(72vw, 340px); }
+.hero-photo img{
+  width:100%; height:auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 50%; background: var(--card);
 }
-
-.hero-image{
-  margin: 36px 0 0; width: 100%;
-  border-radius: var(--radius); overflow: hidden; background: var(--card);
+.hero-copy{ max-width: 600px; }
+.hero-name{ font-size: clamp(2.5rem, 12vw, 4.4rem); letter-spacing: -.035em; line-height: 1; }
+.hero-role{
+  margin-top: 14px; font-size: clamp(1.25rem, 5.4vw, 1.9rem); font-weight: 600; letter-spacing: -.02em; color: var(--soft);
 }
-.hero-image img{
-  width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
-}
-
-.hero-tagline{
-  margin-top: 36px; font-size: clamp(.95rem, 3.6vw, 1.15rem); color: var(--soft);
-}
-.hero-actions{
-  display:flex; flex-direction:column; align-items:center; gap: 12px; margin-top: 22px;
-}
+.hero-lead{ margin-top: 22px; font-size: 1rem; font-weight: 700; color: var(--soft); line-height: 1.5; }
+.hero-about{ margin-top: 12px; font-size: .98rem; line-height: 1.7; color: var(--muted); }
+.hero-social{ margin-top: 26px; display:flex; gap: 16px; justify-content:center; }
+.hero-social a{ color: var(--accent); display:inline-flex; transition: transform .2s ease, color .2s ease; }
+.hero-social a:hover{ color: var(--ink); transform: translateY(-2px); }
 
 .btn{
   display:inline-block; text-align:center; padding: 14px 26px;
@@ -148,14 +138,16 @@ button{ font-family: inherit; }
 .btn-ghost{ color: var(--ink); border-color: rgba(255,255,255,.28); }
 .btn-ghost:hover{ border-color: var(--ink); }
 
-@media (min-width: 700px){
-  .hero{ padding: 80px var(--edge) 64px; }
-  .hero-title{ font-size: clamp(3rem, 9vw, 8rem); }
-  .hero-title span{ display:inline; }
-  .hero-image{ margin-top: 48px; }
-  .hero-image img{ aspect-ratio: 16 / 9; max-height: 86vh; }
-  .hero-tagline{ margin-top: 48px; }
-  .hero-actions{ flex-direction:row; justify-content:center; }
+
+@media (min-width: 900px){
+  .hero{
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(48px, 8vw, 130px); padding: 96px var(--edge) 110px; justify-items: stretch;
+  }
+  .hero-photo{ width: 100%; max-width: 520px; justify-self: start; }
+  .hero-copy{ max-width: none; text-align: left; }
+  .hero-social{ justify-content: flex-start; }
+  .hero-about{ font-size: 1.05rem; }
 }
 
 /* ===== SECTION HEADINGS ===== */
@@ -168,93 +160,52 @@ button{ font-family: inherit; }
 .case-study .section-heading h2{ font-size: clamp(1.7rem, 7.4vw, 3.6rem); max-width: 18ch; margin: 0 auto; }
 .section-sub strong{ color: var(--soft); font-weight: 600; }
 
-/* ===== PORTFOLIO (every item keeps its own aspect ratio) =====
-   Items sit in even rows: all items in a row share the same height, and each
-   item's width follows its aspect ratio (--ar, set by portfolio.js once the
-   video/image size is known). Rows wrap on their own, so phones get 1–2 per
-   row and desktops get 3–5. */
-.library{ padding: 56px var(--edge) 40px; border-top: 1px solid var(--line); scroll-margin-top: 56px; }
-.library .section-heading{ margin-bottom: 32px; }
+/* ===== RESUME ===== */
+.resume{ padding: 72px var(--edge) 56px; border-top: 1px solid var(--line); scroll-margin-top: 56px; }
+.resume-wrap{ max-width: 780px; margin: 0 auto; text-align: left; }   /* left-aligned so bullets are easy to read */
+.res-title{
+  font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent);
+  margin: 0 0 8px;
+}
+.res-title-edu{ margin-top: 64px; }
+.job{ padding: 26px 0; border-top: 1px solid var(--line); }
+.job-head{ display:flex; flex-direction:column; gap: 6px; }
+.job-role{ margin:0; font-size: 1.12rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+.job-org{ margin: 2px 0 0; color: var(--soft); font-size: .95rem; }
+.job-date{ margin:0; color: var(--muted); font-size: .84rem; white-space: nowrap; }
+.job ul{ margin: 16px 0 0; padding-left: 1.15em; list-style: disc; }
+.job li{ margin: 0 0 9px; padding-left: 4px; color: var(--soft); font-size: .92rem; line-height: 1.65; }
+.job li::marker{ color: var(--accent); }
+.job li a{ color: var(--ink); border-bottom: 1px solid rgba(255,255,255,.3); }
+.job li a:hover{ color: var(--accent); border-color: var(--accent); }
+.job-note{ margin: 12px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+@media (min-width: 700px){
+  .resume{ padding: 96px var(--edge) 72px; }
+  .job-head{ flex-direction: row; justify-content: space-between; align-items: baseline; gap: 28px; }
+  .job-date{ text-align: right; }
+}
 
-.gallery{
-  --row-h: 230px;                 /* target row height (phones) */
-  --gap: 14px;
-  display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start;
-  gap: 26px var(--gap);
+/* ===== CASE (small images, steps laid out clearly) ===== */
+.case-study{ padding: 72px var(--edge) 56px; border-top: 1px solid var(--line); scroll-margin-top: 56px; }
+.case-steps{ max-width: 860px; margin: 48px auto 0; }
+.case-step{
+  display:grid; grid-template-columns: minmax(0,1fr); justify-items:center; gap: 22px;
+  padding: 44px 0; border-top: 1px solid var(--line); text-align:center;
 }
-@media (min-width: 700px){ .gallery{ --row-h: 280px; --gap: 16px; } }
-@media (min-width: 1100px){ .gallery{ --row-h: 340px; --gap: 18px; } }
-@media (min-width: 1500px){ .gallery{ --row-h: 380px; } }
-
-.card{
-  --ar: 1.7778;
-  position: relative; cursor: pointer; outline: none;
-  display:flex; flex-direction:column; text-align:center;
-  flex: calc(var(--ar) * 100) 1 calc(var(--ar) * var(--row-h));
-  min-width: 0;
-  max-width: calc(var(--ar) * 480px);   /* a lone portrait item never stretches huge */
-}
-@media (min-width: 1100px){ .card{ max-width: calc(var(--ar) * 560px); } }
-.card-media{
-  position: relative; width:100%; aspect-ratio: var(--ar);       /* the item's real shape */
-  overflow:hidden; background: var(--card); border-radius: var(--radius);
-}
-.card-media img, .card-media video{
-  position:absolute; inset:0; width:100%; height:100%; object-fit: cover;   /* box already matches the ratio, so nothing is cropped */
-  transition: transform .7s cubic-bezier(.2,.7,.2,1);
-}
-.card:hover .card-media img, .card:hover .card-media video,
-.card:focus-visible .card-media img, .card:focus-visible .card-media video{ transform: scale(1.04); }
-.card:focus-visible .card-media{ outline: 2px solid var(--accent); outline-offset: 3px; }
-
-.card-play{
-  position:absolute; left:50%; top:50%; width: 58px; height: 58px; margin: -29px 0 0 -29px;
-  border-radius: 50%; background: rgba(19,19,21,.55); border: 1px solid rgba(255,255,255,.55);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  transition: background .25s ease, transform .25s ease;
-}
-.card-play::after{
-  content:""; position:absolute; left: 23px; top: 18px;
-  border-left: 15px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent;
-}
-.card:hover .card-play{ background: var(--accent); transform: scale(1.06); }
-
-.card-body{ display:flex; flex-direction:column; align-items:center; gap: 3px; padding: 12px 6px 0; }
-.card-title{ font-size: .98rem; font-weight: 600; letter-spacing: -.01em; line-height:1.25; }
-.card-client{ font-size:.8rem; color: var(--muted); line-height:1.35; }
-
-/* ===== PROJECT PROCESS (4 steps) ===== */
-.case-study{ padding: 64px var(--edge) 48px; border-top: 1px solid var(--line); }
-
-.steps{ display:grid; grid-template-columns: 1fr; gap: 40px; margin-top: 8px; }
-.step{ position: relative; }
-.step-media{
-  width:100%; overflow:hidden; border-radius: var(--radius); background: var(--card);
-}
-/* natural aspect ratio — nothing is cropped */
-.step-media img{ width:100%; height:auto; display:block; }
-
-.step-card{
-  position: relative; z-index: 1;
-  width: calc(100% - 24px); margin: -64px auto 0;
-  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 22px 20px 24px;
-  box-shadow: 0 18px 40px rgba(0,0,0,.35);
-}
+.case-step:last-child{ border-bottom: 1px solid var(--line); }
+.case-img{ width: min(200px, 56%); border-radius: var(--radius); overflow:hidden; background: var(--card); }
+.case-img img{ width:100%; height:auto; display:block; }     /* natural shape, never cropped */
 .step-num{
   display:block; margin-bottom: 10px;
   font-size:.7rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color: var(--accent);
 }
-.step-card h3{ font-size: clamp(1.25rem, 5.4vw, 1.6rem); margin-bottom: 10px; }
-.step-card p{ font-size:.88rem; line-height:1.6; color: var(--soft); }
-
-@media (min-width: 900px){
+.case-text h3{ font-size: clamp(1.25rem, 5.4vw, 1.6rem); margin-bottom: 10px; }
+.case-text p{ font-size:.92rem; line-height:1.65; color: var(--soft); max-width: 46ch; margin: 0 auto; }
+@media (min-width: 700px){
   .case-study{ padding: 96px var(--edge) 72px; }
-  .steps{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 20px; align-items: start; }
-  .step:nth-child(even){ margin-top: 110px; }          /* staggered, like the reference */
-  .step-card{ width: 74%; margin-top: -96px; padding: 28px 28px 30px; }
-  .step:nth-child(odd) .step-card{ transform: translateX(-8%); }
-  .step:nth-child(even) .step-card{ transform: translateX(8%); }
+  .case-step{ grid-template-columns: 220px minmax(0,1fr); gap: 56px; justify-items: stretch; align-items:center; text-align:left; padding: 52px 0; }
+  .case-img{ width: 220px; }
+  .case-text p{ margin: 0; }
 }
 
 .case-cta{
@@ -263,6 +214,73 @@ button{ font-family: inherit; }
 }
 .case-cta-text{ color: var(--soft); font-size:.95rem; margin-bottom: 18px; }
 .case-cta-text strong{ color: var(--ink); font-weight: 600; }
+
+/* ===== VIDEOGRAPHY (horizontal showcase: 3 visible at a time) =====
+   portfolio.js measures the box and sets --slot (one third of the width). Every video sits in
+   a slot and keeps its own aspect ratio (--ar); very tall videos are capped so they never get huge. */
+.videography{ padding: 72px var(--edge) 64px; border-top: 1px solid var(--line); scroll-margin-top: 56px; }
+.showcase{ --gap: 18px; --slot: 300px; position: relative; }
+.showcase-track{
+  display:flex; align-items:center; gap: var(--gap);
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.showcase-track::-webkit-scrollbar{ display:none; }
+
+.vcard{
+  --ar: 1.7778;
+  flex: 0 0 var(--slot); width: var(--slot); scroll-snap-align: start;
+  display:flex; flex-direction:column; align-items:center; text-align:center; cursor:pointer; outline:none;
+}
+.vcard-media{
+  position: relative; overflow:hidden; background: var(--card); border-radius: var(--radius);
+  aspect-ratio: var(--ar);
+  width: min(100%, calc(var(--ar) * var(--slot) * 1.3));      /* tall videos are capped at 1.3 x the slot width */
+}
+.vcard-media img, .vcard-media video{
+  position:absolute; inset:0; width:100%; height:100%; object-fit: cover;    /* box already has the item's own ratio */
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.vcard:hover .vcard-media img, .vcard:hover .vcard-media video,
+.vcard:focus-visible .vcard-media img, .vcard:focus-visible .vcard-media video{ transform: scale(1.04); }
+.vcard:focus-visible .vcard-media{ outline: 2px solid var(--accent); outline-offset: 3px; }
+.vcard-body{ display:flex; flex-direction:column; align-items:center; gap: 3px; padding: 12px 4px 0; width:100%; }
+.vcard-title{ font-size: .95rem; font-weight: 600; letter-spacing: -.01em; line-height:1.25; }
+.vcard-client{ font-size:.78rem; color: var(--muted); line-height:1.35; }
+
+.card-play{
+  position:absolute; left:50%; top:50%; width: 54px; height: 54px; margin: -27px 0 0 -27px;
+  border-radius: 50%; background: rgba(13,13,15,.55); border: 1px solid rgba(255,255,255,.55);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: background .25s ease, transform .25s ease;
+}
+.card-play::after{
+  content:""; position:absolute; left: 21px; top: 16px;
+  border-left: 14px solid #fff; border-top: 10px solid transparent; border-bottom: 10px solid transparent;
+}
+.vcard:hover .card-play{ background: var(--accent); transform: scale(1.06); }
+
+.showcase-nav{ display:flex; align-items:center; justify-content:center; gap: 18px; margin-top: 30px; }
+.showcase-btn{
+  width: 46px; height: 46px; border-radius: 999px; cursor:pointer;
+  background: transparent; color: var(--ink); border: 1px solid rgba(255,255,255,.28);
+  font-size: 1.1rem; line-height: 1;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.showcase-btn:hover{ background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.showcase-count{ min-width: 110px; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color: var(--muted); }
+
+@media (max-width: 699px){
+  /* phones: the showcase reaches nearly to the screen edges so the 3 videos are as big as possible */
+  .showcase{ --gap: 8px; margin-inline: calc(var(--edge) * -1 + 14px); }
+  .vcard-title{ font-size: .72rem; }
+  .vcard-client{ display:none; }
+  .card-play{ width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+  .card-play::after{ left: 13px; top: 9px; border-left-width: 10px; border-top-width: 7px; border-bottom-width: 7px; }
+}
+@media (min-width: 700px){
+  .videography{ padding: 96px var(--edge) 80px; }
+}
 
 /* ===== CONNECT ===== */
 .connect{ padding: 72px var(--edge) 80px; border-top: 1px solid var(--line); }
@@ -361,5 +379,4 @@ button{ font-family: inherit; }
   .logo, .header-socials{ min-width: 90px; }
   .header-socials{ text-align: right; }
   .logo{ text-align: left; }
-  .library{ padding: 96px var(--edge) 64px; }
-}
+  }
