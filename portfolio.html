@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#131315">
+<meta name="theme-color" content="#0d0d0f">
 <title>Client Work — Violet Grace | Marketing and Social Media</title>
 <meta name="description" content="Violet Grace's client work: social video, educational content and strategy from conception to publishing and tracking.">
 
@@ -21,8 +21,9 @@
 
   <nav class="main-nav" aria-label="Primary">
     <a href="/portfolio.html">Home</a>
-    <a href="#library">Work</a>
-    <a href="#study">See a Project</a>
+    <a href="#resume">Resume</a>
+    <a href="#case">Case</a>
+    <a href="#videography">Videography</a>
     <a href="#contact">Contact</a>
   </nav>
 
@@ -38,8 +39,9 @@
 <div class="mobile-menu" id="mobileMenu">
   <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">Close ✕</button>
   <a href="/portfolio.html">Home</a>
-  <a href="#library">Work</a>
-  <a href="#study">See a Project</a>
+  <a href="#resume">Resume</a>
+  <a href="#case">Case</a>
+  <a href="#videography">Videography</a>
   <a href="#contact">Contact</a>
   <div class="mobile-socials">
     <a href="https://www.linkedin.com/in/violet-shian-grace/" target="_blank" rel="noopener">LinkedIn</a>
@@ -47,95 +49,174 @@
 </div>
 
 
-<!-- ================= HERO: title, About text, large intro image ================= -->
+<!-- ================= HERO ================= -->
 <section class="hero" id="top">
-  <h1 class="hero-title reveal"><span>Filmmaker-</span><span>Marketer</span></h1>
-
-  <p class="hero-about reveal" style="--d:.08s">
-    Award-winning filmmaker specializing in storytelling, digital marketing, and managing campaigns from start to finish. She holds a BFA in Film Production from York University with experience in Art Direction and Direction for Film and TV. Studying Marketing Management at the British Columbia Institute of Technology.
-  </p>
-
   <!--
-    LARGE PLACEHOLDER IMAGE
-    To use your own photo, change the src below to your image URL, e.g.
-    src="https://d2xzwkti23clo4.cloudfront.net/videos/hero.jpg"
-    (Keep it a wide, landscape photo, ideally 2400px wide or more.)
+    YOUR PHOTO: change the src below to your portrait (square-ish photo, at least 800 x 800 px), e.g.
+    src="https://YOUR-CLOUDFRONT-DOMAIN/images/violet.jpg"
   -->
-  <figure class="hero-image reveal" style="--d:.14s">
+  <div class="hero-photo reveal">
     <img
-      src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23303238'/%3E%3Cstop offset='.55' stop-color='%23202125'/%3E%3Cstop offset='1' stop-color='%2314151a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23g)'/%3E%3Ctext x='800' y='440' fill='%23ffffff' fill-opacity='.55' font-family='Arial,Helvetica,sans-serif' font-size='34' font-weight='700' letter-spacing='6' text-anchor='middle'%3EPLACEHOLDER IMAGE%3C/text%3E%3Ctext x='800' y='490' fill='%23ffffff' fill-opacity='.35' font-family='Arial,Helvetica,sans-serif' font-size='22' letter-spacing='3' text-anchor='middle'%3EREPLACE WITH YOUR HERO PHOTO%3C/text%3E%3C/svg%3E"
-      alt="Large placeholder image for the portfolio introduction" width="1600" height="900" decoding="async">
-  </figure>
+      src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23383a40'/%3E%3Cstop offset='1' stop-color='%231a1b1f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='800' fill='url(%23g)'/%3E%3Ccircle cx='400' cy='320' r='120' fill='%23ffffff' fill-opacity='.14'/%3E%3Cpath d='M160 800c0-150 100-250 240-250s240 100 240 250z' fill='%23ffffff' fill-opacity='.14'/%3E%3Ctext x='400' y='700' fill='%23ffffff' fill-opacity='.5' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' letter-spacing='5' text-anchor='middle'%3EYOUR PHOTO%3C/text%3E%3C/svg%3E"
+      alt="Portrait of Violet Grace (placeholder: replace with your photo)" width="800" height="800" decoding="async">
+  </div>
 
-  <p class="hero-tagline reveal">I shoot content and plan strategies so you don&#39;t have to.</p>
-  <div class="hero-actions reveal" style="--d:.08s">
-    <a href="#study" class="btn btn-primary">See a project start to finish</a>
-    <a href="#library" class="btn btn-ghost">Browse the work</a>
+  <div class="hero-copy">
+    <h1 class="hero-name reveal">Violet Grace</h1>
+    <p class="hero-role reveal" style="--d:.06s">Filmmaker-Marketer</p>
+    <p class="hero-lead reveal" style="--d:.1s">I shoot content and plan strategies so you don&#39;t have to.</p>
+    <p class="hero-about reveal" style="--d:.14s">
+      Award-winning filmmaker specializing in storytelling, digital marketing, and managing campaigns from start to finish. She holds a BFA in Film Production from York University with experience in Art Direction and Direction for Film and TV. Studying Marketing Management at the British Columbia Institute of Technology.
+    </p>
+    <div class="hero-social reveal" style="--d:.18s">
+      <a href="https://www.linkedin.com/in/violet-shian-grace/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8.3 18.6H5.4V9.7h2.9v8.9ZM6.9 8.5a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Zm11.7 10.1h-2.9v-4.3c0-1 0-2.4-1.5-2.4s-1.7 1.1-1.7 2.3v4.4H9.6V9.7h2.8v1.2c.4-.8 1.4-1.5 2.8-1.5 3 0 3.4 2 3.4 4.5v4.7Z"/></svg>
+      </a>
+      <!-- To add Instagram later, copy the <a> above and change the link and icon -->
+    </div>
   </div>
 </section>
 
 
-<!-- ================= PORTFOLIO ================= -->
-<section class="library" id="library">
+<!-- ================= RESUME ================= -->
+<section class="resume" id="resume">
   <div class="section-heading">
-    <h2 class="reveal">Portfolio</h2>
-    <p class="section-sub reveal">Personal &amp; work projects</p>
+    <p class="section-label reveal">Experience &amp; Education</p>
+    <h2 class="reveal">Resume</h2>
   </div>
 
-  <!-- Every project is shown at its own aspect ratio; rows are filled by portfolio.js -->
-  <div class="gallery" id="gallery"></div>
+  <div class="resume-wrap">
+    <h3 class="res-title reveal">Experience</h3>
+
+    <article class="job reveal">
+      <header class="job-head">
+        <div>
+          <h4 class="job-role">Content Creator, Social Media Manager</h4>
+          <p class="job-org">Help A Girl Out Canada</p>
+        </div>
+        <p class="job-date">Feb 2026 – Dec 2026</p>
+      </header>
+      <ul>
+        <li>Generated 8K new leads by re-editing and spearheading a documentary film release campaign, turning three hours of footage into a one-hour documentary on YouTube supported by YouTube Ads.</li>
+        <li>Planned, filmed and edited over 80 short and long-form videos in five months to grow Instagram following and engagement, including 4 major content days with special guests (YouTube-style cinematic interviews, user-generated and lifestyle content, vertical social content).</li>
+        <li>Saved at least five hours per week and reduced meeting time with clear social media calendars and workflows in Monday.com, Hopper HQ and Meta Business Suite, and streamlined feedback with Frame.io to publish content more efficiently and improve team communication.</li>
+        <li>Spearheaded over 30 scripted interview and informational videos in four months for <a href="https://theequitylibrary.ca/" target="_blank" rel="noopener">The Equity Library</a>, edited in Premiere Pro, CapCut and Canva Pro with consistent graphics, animations and titles, and published on YouTube, Instagram, Facebook, TikTok and LinkedIn.</li>
+        <li>Initiated Google Ads for Nonprofits and Google Analytics workflows into monthly performance results for the Founder to visualize and modify ad spend as needed.</li>
+      </ul>
+    </article>
+
+    <article class="job reveal">
+      <header class="job-head">
+        <div>
+          <h4 class="job-role">Communications Specialist</h4>
+          <p class="job-org">EcoSpark</p>
+        </div>
+        <p class="job-date">Jan 2025 – Dec 2025</p>
+      </header>
+      <ul>
+        <li>Boosted fundraising campaign donations by 25% year-over-year by leading social media campaigns and monthly newsletters to promote the AGM fundraiser, and running awareness campaigns across Instagram, Facebook and LinkedIn.</li>
+        <li>Created teacher and student testimonial videos at a model school in the Peel District School Board and freshened branding graphics to support school sign-ups.</li>
+        <li>Improved SEO by reorganizing and re-structuring the website: updating invalid or old links and archiving old pages.</li>
+      </ul>
+    </article>
+
+    <article class="job reveal">
+      <header class="job-head">
+        <div>
+          <h4 class="job-role">Assistant Manager</h4>
+          <p class="job-org">ArtoGraphics Gallery</p>
+        </div>
+        <p class="job-date">May 2024 – Jan 2025</p>
+      </header>
+      <ul>
+        <li>Built a recognizable brand with digital and physical assets by designing the original logo in Adobe Creative Cloud (Illustrator, Photoshop) and creating the website on Wix.com and WordPress to increase visibility and build trust.</li>
+        <li>Launched the gallery opening and guest artist reception for a guest list of 50 people (artists, professionals, guest speakers) by managing artist relationships and planning the event, from catering to email marketing, and sold over 10 high-value paintings.</li>
+        <li>Tracked and reported monthly sales, expenses, marketing and outreach efforts and payroll to the Manager.</li>
+        <li>Saved the Founder hundreds of dollars each month by performing administrative accounting in QuickBooks, including expense and revenue tracking and importing receipts to keep accurate records for business taxes and stakeholders.</li>
+      </ul>
+    </article>
+
+    <article class="job reveal">
+      <header class="job-head">
+        <div>
+          <h4 class="job-role">Art Director</h4>
+          <p class="job-org">Film &amp; TV</p>
+        </div>
+        <p class="job-date">May 2021 – Present</p>
+      </header>
+      <ul>
+        <li>Led teams of 2–5 people in the art department as Art Director for TV and film projects with budgets over $400,000 in Toronto, including Killer Coworker (Tubi), Tokens Season 2 (Apple TV), True Dating Stories (CBC Gem) and the Holt Renfrew x New Ho Queen commercial.</li>
+      </ul>
+    </article>
+
+    <h3 class="res-title res-title-edu reveal">Education</h3>
+
+    <article class="job reveal">
+      <header class="job-head">
+        <div>
+          <h4 class="job-role">Diploma of Marketing Management</h4>
+          <p class="job-org">British Columbia Institute of Technology</p>
+        </div>
+        <p class="job-date">Expected April 2028</p>
+      </header>
+      <p class="job-note">Relevant coursework: Digital Marketing &amp; Sales, Marketing Research &amp; Analytics, Brand Management</p>
+    </article>
+
+    <article class="job reveal">
+      <header class="job-head">
+        <div>
+          <h4 class="job-role">Bachelor of Fine Arts in Film, Media Arts (Honours)</h4>
+          <p class="job-org">York University</p>
+        </div>
+        <p class="job-date">April 2021</p>
+      </header>
+      <p class="job-note">Relevant coursework: New Media, Marketing, Production Planning &amp; Management, Communication</p>
+    </article>
+  </div>
 </section>
 
 
-<!-- ================= PROJECT PROCESS: 4 steps, 4 images ================= -->
-<section class="case-study" id="study">
+<!-- ================= CASE (the project) ================= -->
+<section class="case-study" id="case">
   <div class="section-heading">
-    <p class="section-label reveal">Project</p>
+    <p class="section-label reveal">Case</p>
     <h2 class="reveal">Video Resource Database for Help A Girl Out</h2>
     <p class="section-sub reveal">
       How I built a 40-video resource database called The Equity Library for <strong>Help A Girl Out Canada</strong> from start to finish.
     </p>
   </div>
 
-  <ol class="steps" id="storyboard">
-    <li class="step reveal">
-      <div class="step-media">
-        <img src="https://d2xzwkti23clo4.cloudfront.net/videos/demo1.png" alt="Strategy" loading="lazy" decoding="async">
-      </div>
-      <div class="step-card">
+  <ol class="case-steps" id="storyboard">
+    <li class="case-step reveal">
+      <div class="case-img"><img src="https://d2xzwkti23clo4.cloudfront.net/videos/demo1.png" alt="Strategy" loading="lazy" decoding="async"></div>
+      <div class="case-text">
         <span class="step-num">01 · Strategy</span>
         <h3>I understood the goals and audience</h3>
         <p>With the Founder, I set the campaign objectives and aligned them with stakeholder and funder goals, the target audience, timeline, platforms and formats.</p>
       </div>
     </li>
 
-    <li class="step reveal" style="--d:.06s">
-      <div class="step-media">
-        <img src="https://d2xzwkti23clo4.cloudfront.net/videos/demo3.png" alt="Production" loading="lazy" decoding="async">
-      </div>
-      <div class="step-card">
+    <li class="case-step reveal">
+      <div class="case-img"><img src="https://d2xzwkti23clo4.cloudfront.net/videos/demo3.png" alt="Production" loading="lazy" decoding="async"></div>
+      <div class="case-text">
         <span class="step-num">02 · Production</span>
         <h3>Organized and filmed</h3>
         <p>I coordinated talent and influencers, including doctors and community leaders, and filmed them interview-style at the Help A Girl Out Canada office.</p>
       </div>
     </li>
 
-    <li class="step reveal" style="--d:.06s">
-      <div class="step-media">
-        <img src="https://d2xzwkti23clo4.cloudfront.net/videos/demo4.png" alt="Editing and design" loading="lazy" decoding="async">
-      </div>
-      <div class="step-card">
+    <li class="case-step reveal">
+      <div class="case-img"><img src="https://d2xzwkti23clo4.cloudfront.net/videos/demo4.png" alt="Editing and design" loading="lazy" decoding="async"></div>
+      <div class="case-text">
         <span class="step-num">03 · Editing &amp; Design</span>
         <h3>Post-Production</h3>
         <p>I edited, coloured and added music to multiple videos a week to hit posting deadlines, with weekly review sessions with our Founder.</p>
       </div>
     </li>
 
-    <li class="step reveal" style="--d:.12s">
-      <div class="step-media">
-        <img src="https://d2xzwkti23clo4.cloudfront.net/videos/demo6.png" alt="Analyzed results" loading="lazy" decoding="async">
-      </div>
-      <div class="step-card">
+    <li class="case-step reveal">
+      <div class="case-img"><img src="https://d2xzwkti23clo4.cloudfront.net/videos/demo6.png" alt="Analyzed results" loading="lazy" decoding="async"></div>
+      <div class="case-text">
         <span class="step-num">04 · Analyzed Results</span>
         <h3>Measured &amp; learned</h3>
         <p>I tracked performance against the original goal and shared feedback with our team. We surpassed our targets: a 3.7% CTR and 33K views in the first 2 weeks.</p>
@@ -147,6 +228,26 @@
   <div class="case-cta reveal">
     <p class="case-cta-text">See the final product and watch the videos I created for Help A Girl Out at <strong>theequitylibrary.ca</strong>.</p>
     <a class="btn btn-primary" href="https://theequitylibrary.ca/" target="_blank" rel="noopener">View the final product ↗</a>
+  </div>
+</section>
+
+
+<!-- ================= VIDEOGRAPHY (horizontal showcase, 3 at a time) ================= -->
+<section class="videography" id="videography">
+  <div class="section-heading">
+    <p class="section-label reveal">Selected work</p>
+    <h2 class="reveal">Videography</h2>
+    <p class="section-sub reveal">Swipe or use the arrows to browse. Tap any video to play it.</p>
+  </div>
+
+  <div class="showcase" id="showcase">
+    <div class="showcase-track" id="showcaseTrack" tabindex="-1"></div>
+  </div>
+
+  <div class="showcase-nav">
+    <button type="button" class="showcase-btn" id="showcasePrev" aria-label="Previous videos">←</button>
+    <span class="showcase-count" id="showcaseCount" aria-live="polite"></span>
+    <button type="button" class="showcase-btn" id="showcaseNext" aria-label="Next videos">→</button>
   </div>
 </section>
 
