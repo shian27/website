@@ -1,7 +1,7 @@
 // ==========================================================================
 // VIOLET GRACE — Client Work interactions
 // Built mobile-first: nothing heavy loads until it's needed.
-// Portfolio = every item shown at its own aspect ratio (no filters). Contact form emails via FormSubmit.
+// Videography showcase = 3 videos visible at a time, each at its own aspect ratio. Contact form emails via FormSubmit.
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -98,12 +98,22 @@ document.addEventListener('DOMContentLoaded', () => {
     return id ? `https://www.youtube.com/embed/${id}?autoplay=1&rel=0` : url;
   }
 
-  /* ---------- Render the gallery: every item keeps its own aspect ratio ----------
-     A card starts at 16:9, then switches to the real ratio as soon as the browser knows the
-     size of its video/image. If you ever want to force a shape, add  ratio: 9/16  to an item above. */
+  /* ---------- Videography showcase: horizontal, 3 visible at a time, each video at its own aspect ratio ----------
+     A card starts at 16:9, then switches to the real ratio as soon as the browser knows the video's size.
+     To force a shape, add  ratio: 9/16  to an item above.
+     Photos/graphics are not part of this section. To include them, set INCLUDE_IMAGES to true. */
+  const INCLUDE_IMAGES = false;
   const DEFAULT_RATIO = 16 / 9;
-  const gallery = document.getElementById('gallery');
-  const frag = document.createDocumentFragment();
+  const VISIBLE = 3;
+  const showcase = document.getElementById('showcase');
+  const track = document.getElementById('showcaseTrack');
+  const countEl = document.getElementById('showcaseCount');
+  const prevBtn = document.getElementById('showcasePrev');
+  const nextBtn = document.getElementById('showcaseNext');
+
+  const showItems = items.map((item, i) => ({ item, i })).filter(o => INCLUDE_IMAGES || o.item.media !== 'image');
+  let pendingMeta = 0;
+  let regrouped = false;
 
   function setRatio(card, item, w, h) {
     if (!w || !h) return;
@@ -112,9 +122,24 @@ document.addEventListener('DOMContentLoaded', () => {
     card.style.setProperty('--ar', item.ratio.toFixed(4));
   }
 
-  items.forEach((item, i) => {
+  // Keep similar shapes together so the 3 videos you see at once line up neatly (landscape, then square, then tall).
+  function shapeGroup(r) { return r >= 1.2 ? 0 : (r >= 0.8 ? 1 : 2); }
+  function regroup() {
+    if (regrouped) return;
+    regrouped = true;
+    const cards = Array.from(track.children);
+    cards.sort((x, y) => {
+      const gx = shapeGroup(items[x.dataset.index].ratio || DEFAULT_RATIO);
+      const gy = shapeGroup(items[y.dataset.index].ratio || DEFAULT_RATIO);
+      return gx - gy;                              // stable sort keeps your own order inside each shape
+    });
+    cards.forEach(c => track.appendChild(c));
+    updateCount();
+  }
+
+  showItems.forEach(({ item, i }) => {
     const card = document.createElement('article');
-    card.className = 'card';
+    card.className = 'vcard';
     card.tabIndex = 0;
     card.dataset.index = i;
     card.style.setProperty('--ar', (item.ratio || DEFAULT_RATIO).toFixed(4));
@@ -129,6 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <img class="yt-thumb" src="https://img.youtube.com/vi/${id}/sddefault.jpg" alt="${item.title}" loading="lazy" decoding="async">
         <div class="card-play" aria-hidden="true"></div>`;
       item.ratio = item.ratio || DEFAULT_RATIO;   // YouTube thumbnails carry black bars; the 16:9 picture sits inside
+      card.style.setProperty('--ar', item.ratio.toFixed(4));
     } else if (item.media === 'video') {
       mediaHTML = `
         <video class="card-video-preview" muted loop playsinline preload="metadata" src="${item.src}#t=0.5"></video>
@@ -136,10 +162,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     card.innerHTML = `
-      <div class="card-media">${mediaHTML}</div>
-      <div class="card-body">
-        <span class="card-title">${item.title}</span>
-        <span class="card-client">${item.client}</span>
+      <div class="vcard-media">${mediaHTML}</div>
+      <div class="vcard-body">
+        <span class="vcard-title">${item.title}</span>
+        <span class="vcard-client">${item.client}</span>
       </div>`;
 
     // Real size -> real ratio
@@ -151,7 +177,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (item.media === 'video') {
       const previewVideo = card.querySelector('.card-video-preview');
-      previewVideo.addEventListener('loadedmetadata', () => setRatio(card, item, previewVideo.videoWidth, previewVideo.videoHeight));
+      pendingMeta++;
+      const done = () => { pendingMeta--; if (pendingMeta <= 0) regroup(); };
+      previewVideo.addEventListener('loadedmetadata', () => { setRatio(card, item, previewVideo.videoWidth, previewVideo.videoHeight); done(); }, { once: true });
+      previewVideo.addEventListener('error', () => {
+        done();
+        // Surface real load failures (wrong filename/path) in the console instead of failing silently
+        console.warn(`[client-work] Local video failed to load: ${item.src} — check the filename and case on the server.`);
+      }, { once: true });
       // Hover/focus preview playback
       const play = () => previewVideo.play().catch(() => {});
       const pause = () => { previewVideo.pause(); previewVideo.currentTime = 0.5; };
@@ -159,10 +192,6 @@ document.addEventListener('DOMContentLoaded', () => {
       card.addEventListener('mouseleave', pause);
       card.addEventListener('focus', play);
       card.addEventListener('blur', pause);
-      // Surface real load failures (wrong filename/path) in the console instead of failing silently
-      previewVideo.addEventListener('error', () => {
-        console.warn(`[client-work] Local video failed to load: ${item.src} — check the filename and case on the server.`);
-      });
     }
 
     // Fall back to a lower-res YouTube thumbnail if sddefault doesn't exist for this video
@@ -172,9 +201,46 @@ document.addEventListener('DOMContentLoaded', () => {
       img.addEventListener('error', () => { img.src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`; }, { once: true });
     }
 
-    frag.appendChild(card);
+    track.appendChild(card);
   });
-  gallery.appendChild(frag);
+  if (pendingMeta === 0) regroup();
+  setTimeout(regroup, 3500);                      // don't wait forever on a slow video
+
+  /* --- sizing: exactly 3 slots across the available width --- */
+  function layoutShowcase() {
+    const gap = parseFloat(getComputedStyle(showcase).getPropertyValue('--gap')) || 16;
+    const slot = Math.floor((showcase.clientWidth - gap * (VISIBLE - 1)) / VISIBLE);
+    showcase.style.setProperty('--slot', slot + 'px');
+    updateCount();
+  }
+  function slotStep() {
+    const first = track.firstElementChild;
+    if (!first) return 1;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    return first.getBoundingClientRect().width + gap;
+  }
+  function updateCount() {
+    const n = track.children.length;
+    if (!n) { countEl.textContent = ''; return; }
+    const first = Math.min(n - 1, Math.round(track.scrollLeft / slotStep()));
+    const last = Math.min(n, first + VISIBLE);
+    countEl.textContent = `${first + 1}–${last} of ${n}`;
+  }
+  // "rotating": at the end, Next jumps back to the start; at the start, Previous jumps to the end
+  function page(dir) {
+    const max = track.scrollWidth - track.clientWidth;
+    const atEnd = track.scrollLeft >= max - 4;
+    const atStart = track.scrollLeft <= 4;
+    if (dir > 0 && atEnd) track.scrollTo({ left: 0, behavior: 'smooth' });
+    else if (dir < 0 && atStart) track.scrollTo({ left: max, behavior: 'smooth' });
+    else track.scrollBy({ left: dir * VISIBLE * slotStep(), behavior: 'smooth' });
+  }
+  prevBtn.addEventListener('click', () => page(-1));
+  nextBtn.addEventListener('click', () => page(1));
+  track.addEventListener('scroll', () => { window.requestAnimationFrame(updateCount); }, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(layoutShowcase).observe(showcase);
+  window.addEventListener('resize', layoutShowcase);
+  layoutShowcase();
 
   /* =====================================================================
      LIGHTBOX — media is only fetched when a card is opened
@@ -237,14 +303,14 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = '';
   }
 
-  gallery.addEventListener('click', (e) => {
-    const card = e.target.closest('.card');
+  track.addEventListener('click', (e) => {
+    const card = e.target.closest('.vcard');
     if (!card) return;
     openItem(items[Number(card.dataset.index)]);
   });
-  gallery.addEventListener('keydown', (e) => {
+  track.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
-    const card = e.target.closest('.card');
+    const card = e.target.closest('.vcard');
     if (!card) return;
     e.preventDefault();
     openItem(items[Number(card.dataset.index)]);
