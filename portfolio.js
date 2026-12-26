@@ -31,6 +31,48 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
   window.matchMedia('(min-width: 900px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 
+
+  /* =====================================================================
+     PROJECT VIDEOS — click a thumbnail to open the expanded player at the video's own aspect ratio.
+     Nothing from YouTube loads until a video is opened.
+     ===================================================================== */
+  const lightbox = document.getElementById('lightbox');
+  if (lightbox) {
+    const lbIframe = document.getElementById('lightboxIframe');
+    const lbTitle = document.getElementById('lightboxTitle');
+    const lbMeta = document.getElementById('lightboxMeta');
+    const lbFrame = document.querySelector('.lightbox-media-frame');
+
+    function openVideo(btn) {
+      lbTitle.textContent = btn.dataset.title || '';
+      lbMeta.textContent = btn.dataset.meta || '';
+      const ar = parseFloat(getComputedStyle(btn).getPropertyValue('--ar')) || 16 / 9;
+      lbFrame.style.setProperty('--lb-ar', ar.toFixed(4));
+      lbIframe.title = btn.dataset.title || 'Video';
+      lbIframe.src = `https://www.youtube.com/embed/${btn.dataset.youtube}?autoplay=1&rel=0`;
+      lbIframe.hidden = false;
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeVideo() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lbIframe.hidden = true;
+      lbIframe.removeAttribute('src');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.pplay[data-youtube]').forEach(btn => {
+      btn.addEventListener('click', () => openVideo(btn));
+      // YouTube's 4:3 thumbnail may not exist for every video: fall back to the smaller one
+      const img = btn.querySelector('.yt-thumb');
+      if (img) img.addEventListener('error', () => { img.src = `https://img.youtube.com/vi/${btn.dataset.youtube}/hqdefault.jpg`; }, { once: true });
+    });
+    document.getElementById('lightboxClose').addEventListener('click', closeVideo);
+    document.getElementById('lightboxBackdrop').addEventListener('click', closeVideo);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lightbox.classList.contains('open')) closeVideo(); });
+  }
+
   /* =====================================================================
      CONTACT FORM — emails florencestreetco@gmail.com via FormSubmit
      (first message ever sent triggers a one-time activation email to that inbox)
