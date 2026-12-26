@@ -32,6 +32,18 @@ document.addEventListener('DOMContentLoaded', () => {
   window.matchMedia('(min-width: 900px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 
 
+
+  /* ---------- Thumbnails that set their own shape: the box takes the picture's real aspect ratio ---------- */
+  document.querySelectorAll('.pplay[data-autoratio]').forEach(box => {
+    const img = box.querySelector('img');
+    if (!img) return;
+    const apply = () => {
+      if (img.naturalWidth && img.naturalHeight) box.style.setProperty('--ar', (img.naturalWidth / img.naturalHeight).toFixed(4));
+    };
+    img.addEventListener('load', apply);
+    if (img.complete) apply();
+  });
+
   /* =====================================================================
      PROJECT VIDEOS — click a thumbnail to open the expanded player at the video's own aspect ratio.
      Nothing from YouTube loads until a video is opened.
@@ -49,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const ar = parseFloat(getComputedStyle(btn).getPropertyValue('--ar')) || 16 / 9;
       lbFrame.style.setProperty('--lb-ar', ar.toFixed(4));
       lbIframe.title = btn.dataset.title || 'Video';
-      lbIframe.src = `https://www.youtube.com/embed/${btn.dataset.youtube}?autoplay=1&rel=0`;
+      lbIframe.src = `https://www.youtube.com/embed/${btn.dataset.youtube}?autoplay=1&rel=0&playsinline=1`;
       lbIframe.hidden = false;
       lightbox.classList.add('open');
       lightbox.setAttribute('aria-hidden', 'false');
