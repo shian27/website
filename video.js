@@ -1,0 +1,184 @@
+// ==========================================================================
+// VIOLET GRACE — Video page
+// Every player sits in a box with the video's real aspect ratio (read from the file itself), and the
+// expanded player opens at that same ratio. To force a shape, add  ratio: 9/16  to an item.
+// ==========================================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* ---------- Scroll reveal ---------- */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ---------- Mobile menu ---------- */
+  const navToggle = document.querySelector('.nav-toggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileMenuClose = document.getElementById('mobileMenuClose');
+  function setMenu(open) {
+    mobileMenu.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  navToggle.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
+  mobileMenuClose.addEventListener('click', () => setMenu(false));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  window.matchMedia('(min-width: 900px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+
+  /* =====================================================================
+     YOUR VIDEOS  — replace the placeholders below whenever you're ready.
+       media: 'video'   -> an .mp4 file (src = full address)
+              'youtube' -> a YouTube link (src = the watch / youtu.be link)
+       title / cat      -> the two lines of text under the player
+     Videos marked "PLACEHOLDER" are stand-ins using your existing files.
+     ===================================================================== */
+  const BASE = 'https://d2xzwkti23clo4.cloudfront.net/videos/';   // later: your own CloudFront address
+
+  // FEATURED: 4 projects (landscape by default)
+  const FEATURED = [
+    { title: 'HAGO Documentary Interviews',   cat: 'Documentary',                  media: 'youtube', src: 'https://youtu.be/3kimG4Iu_Jc' },   // PLACEHOLDER (Her Health Her Power)
+    { title: 'Toronto Youth Poetry Slam',     cat: 'Event videography',            media: 'youtube', src: 'https://youtu.be/twhl9PNfvm0' },
+    { title: 'Film Demo Reel',                cat: 'Showreel',                     media: 'video',   src: BASE + 'Director_Reel_2026.mp4' },
+    { title: 'Product Spec Commercial',       cat: 'Spec commercial · Coming soon', media: 'youtube', src: 'https://youtu.be/hzuE_k_lenQ' }   // PLACEHOLDER
+  ];
+
+  // SOCIAL: 4 vertical videos (9:16 by default)
+  const SOCIAL = [
+    { title: 'HAGO',    cat: 'Help A Girl Out',        media: 'video', src: BASE + 'PAD_V.mp4' },
+    { title: 'EcoSpark', cat: 'Social video',          media: 'video', src: BASE + 'NN_Canada1.mp4' },            // PLACEHOLDER
+    { title: 'Music',   cat: 'Music promo',            media: 'video', src: BASE + 'Nasty-Beast-Dance.mp4' },
+    { title: 'Product', cat: 'Product video · Coming soon', media: 'video', src: BASE + 'October_V2.mp4', ratio: 9 / 16 } // PLACEHOLDER (forced vertical)
+  ];
+
+  const LANDSCAPE = 16 / 9, PORTRAIT = 9 / 16;
+
+  function getYouTubeId(url) {
+    if (url.includes('youtu.be/')) return url.split('youtu.be/')[1].split(/[?&]/)[0];
+    if (url.includes('v=')) return url.split('v=')[1].split('&')[0];
+    if (url.includes('embed/')) return url.split('embed/')[1].split(/[?&]/)[0];
+    return '';
+  }
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+  /* ---------- Build the cards ---------- */
+  const all = [];   // every item, so a card can find its data by index
+
+  function build(list, grid, defaultRatio) {
+    list.forEach((item) => {
+      item.index = all.push(item) - 1;
+      const forced = !!item.ratio;
+      item.ratio = item.ratio || defaultRatio;
+
+      const card = document.createElement('article');
+      card.className = 'vcard reveal';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', 'Play ' + item.title);
+      card.dataset.index = item.index;
+      card.style.setProperty('--ar', item.ratio.toFixed(4));
+
+      let media = '';
+      if (item.media === 'youtube') {
+        const id = getYouTubeId(item.src);
+        media = `<img class="yt-thumb" src="https://img.youtube.com/vi/${id}/sddefault.jpg" alt="${esc(item.title)}" loading="lazy" decoding="async">
+                 <div class="card-play" aria-hidden="true"></div>`;
+      } else {
+        media = `<video class="card-video-preview" muted loop playsinline preload="metadata" src="${item.src}#t=0.5"></video>
+                 <div class="card-play" aria-hidden="true"></div>`;
+      }
+      card.innerHTML = `
+        <div class="vcard-media">${media}</div>
+        <div class="vcard-body">
+          <span class="vcard-title">${esc(item.title)}</span>
+          <span class="vcard-cat">${esc(item.cat)}</span>
+        </div>`;
+
+      if (item.media === 'video') {
+        const v = card.querySelector('video');
+        // real size -> real ratio (unless you forced one)
+        v.addEventListener('loadedmetadata', () => {
+          if (forced || !v.videoWidth || !v.videoHeight) return;
+          item.ratio = v.videoWidth / v.videoHeight;
+          card.style.setProperty('--ar', item.ratio.toFixed(4));
+        }, { once: true });
+        v.addEventListener('error', () => console.warn(`[video page] Video failed to load: ${item.src} — check the address and the capital letters.`), { once: true });
+        const play = () => v.play().catch(() => {});
+        const pause = () => { v.pause(); v.currentTime = 0.5; };
+        card.addEventListener('mouseenter', play);
+        card.addEventListener('mouseleave', pause);
+        card.addEventListener('focus', play);
+        card.addEventListener('blur', pause);
+      } else {
+        const img = card.querySelector('.yt-thumb');
+        const id = getYouTubeId(item.src);
+        img.addEventListener('error', () => { img.src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`; }, { once: true });
+      }
+
+      grid.appendChild(card);
+      io.observe(card);
+    });
+  }
+  build(FEATURED, document.getElementById('featuredGrid'), LANDSCAPE);
+  build(SOCIAL, document.getElementById('socialGrid'), PORTRAIT);
+
+  /* =====================================================================
+     EXPANDED PLAYER — media is only fetched when a card is opened
+     ===================================================================== */
+  const lightbox = document.getElementById('lightbox');
+  const lbVideo = document.getElementById('lightboxVideo');
+  const lbIframe = document.getElementById('lightboxIframe');
+  const lbTitle = document.getElementById('lightboxTitle');
+  const lbMeta = document.getElementById('lightboxMeta');
+  const lbFrame = document.querySelector('.lightbox-media-frame');
+
+  function resetMedia() {
+    lbVideo.hidden = true; lbVideo.pause(); lbVideo.removeAttribute('src');
+    lbIframe.hidden = true; lbIframe.removeAttribute('src');
+  }
+  function openItem(item) {
+    lbTitle.textContent = item.title;
+    lbMeta.textContent = item.cat;
+    resetMedia();
+    lbFrame.style.setProperty('--lb-ar', item.ratio.toFixed(4));     // opens at the video's own shape
+    if (item.media === 'youtube') {
+      lbIframe.hidden = false;
+      lbIframe.title = item.title;
+      lbIframe.src = `https://www.youtube.com/embed/${getYouTubeId(item.src)}?autoplay=1&rel=0`;
+    } else {
+      lbVideo.hidden = false;
+      lbVideo.src = item.src;
+      lbVideo.currentTime = 0;
+      lbVideo.play().catch(() => {});
+    }
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    resetMedia();
+    lbVideo.load();
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.vgrid').forEach(grid => {
+    grid.addEventListener('click', (e) => {
+      const card = e.target.closest('.vcard');
+      if (card) openItem(all[Number(card.dataset.index)]);
+    });
+    grid.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const card = e.target.closest('.vcard');
+      if (!card) return;
+      e.preventDefault();
+      openItem(all[Number(card.dataset.index)]);
+    });
+  });
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  document.getElementById('lightboxBackdrop').addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
+});

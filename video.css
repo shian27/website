@@ -1,0 +1,75 @@
+/* ==========================================================================
+   VIOLET GRACE — Video page  ·  loads AFTER portfolio.css (same colours, fonts, header, footer, expanded player)
+   MOBILE-FIRST. Two grids of players:
+   - Featured: 1 column on phones, 2 columns on desktop, each player at its own aspect ratio
+   - Social:   2 columns on phones, 4 on desktop, vertical (9:16) by default
+   video.js sets --ar on each card from the video's real size, so nothing is stretched or cropped.
+   ========================================================================== */
+
+.video-intro{ padding: 64px var(--edge) 28px; }
+.video-title{ font-size: clamp(2.6rem, 13vw, 5.6rem); letter-spacing: -.04em; line-height: 1; }
+.video-sub{ max-width: 46ch; margin: 18px auto 0; color: var(--muted); font-size: clamp(.92rem, 3.6vw, 1.1rem); }
+
+.vsection{ padding: 48px var(--edge) 40px; scroll-margin-top: 56px; }
+.vsection-head{ margin-bottom: 30px; }
+.vsection-head h2{ font-size: clamp(1.5rem, 6.4vw, 2.4rem); letter-spacing: -.03em; }
+.vsection-sub{ margin-top: 10px; color: var(--muted); font-size: .92rem; }
+
+.vgrid{ display:grid; max-width: 1280px; margin: 0 auto; }
+.vgrid-featured{ --maxh: 520px; grid-template-columns: minmax(0,1fr); gap: 44px; align-items: start; }
+.vgrid-social{ --maxh: 560px; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 28px 14px; align-items: start; }
+
+.vcard{
+  --ar: 1.7778;
+  display:flex; flex-direction:column; align-items:center; text-align:left; cursor:pointer; outline:none; min-width: 0;
+}
+.vcard-media{
+  position: relative; overflow:hidden; background: var(--card); border-radius: var(--radius);
+  aspect-ratio: var(--ar);
+  width: min(100%, calc(var(--ar) * var(--maxh)));      /* very tall videos are capped so they never get huge */
+}
+.vcard-media img, .vcard-media video{
+  position:absolute; inset:0; width:100%; height:100%; object-fit: cover;    /* box already has the video's own ratio */
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.vcard:hover .vcard-media img, .vcard:hover .vcard-media video,
+.vcard:focus-visible .vcard-media img, .vcard:focus-visible .vcard-media video{ transform: scale(1.04); }
+.vcard:focus-visible .vcard-media{ outline: 2px solid var(--accent); outline-offset: 3px; }
+.vcard-body{ display:flex; flex-direction:column; gap: 3px; padding: 12px 2px 0; width: min(100%, calc(var(--ar) * var(--maxh))); }
+.vcard-title{ font-size: 1rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
+.vcard-cat{ font-size: .68rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); line-height: 1.4; }
+
+.vgrid-social .vcard-title{ font-size: .82rem; }
+.vgrid-social .vcard-cat{ font-size: .62rem; letter-spacing: .1em; }
+
+.card-play{
+  position:absolute; left:50%; top:50%; width: 58px; height: 58px; margin: -29px 0 0 -29px;
+  border-radius: 50%; background: rgba(13,13,15,.55); border: 1px solid rgba(255,255,255,.55);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: background .25s ease, transform .25s ease;
+}
+.card-play::after{
+  content:""; position:absolute; left: 23px; top: 17px;
+  border-left: 15px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent;
+}
+.vgrid-social .card-play{ width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+.vgrid-social .card-play::after{ left: 17px; top: 12px; border-left-width: 12px; border-top-width: 9px; border-bottom-width: 9px; }
+.vcard:hover .card-play{ background: var(--accent); transform: scale(1.06); }
+
+.video-connect{ padding: 72px var(--edge) 88px; margin-top: 24px; }
+.video-connect h2{ font-size: clamp(1.8rem, 8vw, 3.4rem); letter-spacing: -.035em; }
+.video-connect p{ margin-top: 14px; color: var(--muted); }
+.video-connect-actions{ margin-top: 28px; display:flex; flex-wrap:wrap; gap: 12px; justify-content:center; }
+
+@media (min-width: 700px){
+  .video-intro{ padding: 88px var(--edge) 36px; }
+  .vsection{ padding: 64px var(--edge) 48px; }
+  .vgrid-featured{ gap: 56px 32px; }
+  .vgrid-social{ gap: 40px 24px; }
+}
+@media (min-width: 900px){
+  .vgrid-featured{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .vgrid-social{ grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .vcard-title{ font-size: 1.1rem; }
+  .vgrid-social .vcard-title{ font-size: .95rem; }
+}
