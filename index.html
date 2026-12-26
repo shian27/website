@@ -32,7 +32,8 @@
   /* Soft visible yellow for the Jade Music Festival 2026 link — matches the
      site's warm palette, just a touch brighter so it stands out in the list. */
   .jade-link-2026{
-    color: #E8C863;
+    /* color: #E8C863;   ORIGINAL yellow — uncomment this (and delete the line below) to switch back */
+    color: #E0B24A;
     transition: opacity .2s ease;
   }
   .jade-link-2026:hover,
@@ -41,7 +42,100 @@
   }
 
 
+  /* ======================================================================
+     CHANGES ADDED Dec 26 — four independent parts. To undo any one of them,
+     comment out just that part (select it and press Ctrl+/ or Cmd+/).
+     These sit AFTER your styles.css, so they override it and nothing in
+     styles.css had to be edited.
+     ====================================================================== */
 
+
+  /* ---------- (4) GOLD: a slightly richer, more golden theme colour ----------
+     ORIGINAL (still in styles.css):  --gold: #c6a467;
+     Everything that uses the gold (labels, logo dot, hover lines, dates, etc.) follows this one value.
+     Other golds to try: #DDB14A (a touch brighter) or #CDA23A (a touch deeper). */
+  :root{
+    --gold: #D6A93F;
+  }
+
+
+  /* ---------- (3) LINES BETWEEN SECTIONS: turned off ----------
+     To bring the lines back, comment out this whole part.
+     (The thin lines between the rows of Past Performances are not "between sections", so they stay.) */
+  .marquee,
+  .release-banner,
+  .show-banner,
+  .connect,
+  .site-footer{
+    border-top: 0;
+    border-bottom: 0;
+  }
+
+
+  /* ---------- (2) NEW RELEASE: colours inverted on a neon orange ----------
+     ORIGINAL (still in styles.css): dark background with yellow badge, title, outline button and filled button.
+     Now: orange background with dark badge, title, outline button and filled button.
+     To switch back, comment out this whole part.
+     Orange options:  #FF5A00 (current, vivid)   #FF6A13 (a bit lighter)   #E84D00 (a bit deeper) */
+  .release-banner{
+    background: #FF5A00;
+    color: #120e0c;
+  }
+  .release-banner .release-badge{
+    background: #120e0c;
+    color: #FF5A00;
+  }
+  .release-banner .release-title a{
+    color: #120e0c;
+  }
+  .release-banner .release-feat{
+    color: rgba(18,14,12,.9);
+  }
+  .release-banner .release-btn{
+    border-color: #120e0c;
+    color: #120e0c;
+  }
+  .release-banner .release-btn:hover,
+  .release-banner .release-btn:focus-visible{
+    background: rgba(18,14,12,.14);
+  }
+  .release-banner .release-btn-primary{
+    background: #120e0c;
+    border-color: #120e0c;
+    color: #FF5A00;
+  }
+  .release-banner .release-btn-primary:hover,
+  .release-banner .release-btn-primary:focus-visible{
+    background: #2e1e16;
+  }
+  .release-banner a:focus-visible{
+    outline-color: #120e0c;
+  }
+
+
+  /* ---------- (1) "OCTOBER" HOVER LINE: no longer runs through the text below ----------
+     The old line was a border on the link, drawn below the whole text box, which landed on "feat. ...".
+     Now it's a normal underline that sits just under the letters, plus a little more space below the title.
+     To switch back, comment out this whole part. */
+  .release-banner .release-title{
+    margin-bottom: 6px;
+  }
+  .release-banner .release-title a{
+    border-bottom: 0;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 3px;
+    text-underline-offset: .1em;
+    transition: text-decoration-color .25s ease;
+  }
+  .release-banner .release-title a:hover,
+  .release-banner .release-title a:focus-visible{
+    color: #120e0c;
+    text-decoration-color: #120e0c;
+  }
+  .release-banner .release-feat{
+    margin-top: 6px;
+  }
 
 </style>
 
