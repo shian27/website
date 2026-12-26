@@ -72,44 +72,50 @@
   }
 
 
-  /* ---------- (2) NEW RELEASE: colours inverted on a neon orange ----------
-     ORIGINAL (still in styles.css): dark background with yellow badge, title, outline button and filled button.
-     Now: orange background with dark badge, title, outline button and filled button.
+  /* ---------- (2) NEW RELEASE: gold background, white text (was neon orange; see --release-orange below) ----------
+     Colours inverted from the original (dark background with yellow text; the original is still in styles.css).
      To switch back, comment out this whole part.
-     Orange options:  #FF5A00 (current, vivid)   #FF6A13 (a bit lighter)   #E84D00 (a bit deeper) */
+     Background options:  #D6A93F (current gold)   #c6a467 (softer gold)   #FF5A00 (neon orange)   #E84D00 (deeper orange)
+     TEXT COLOUR: change the value of --release-text just below to try another colour.
+       white = #ffffff   (before: near-black #120e0c)
+       On gold backgrounds white is on the soft side; if it's hard to read try --release-text: #120e0c (near-black). */
   .release-banner{
-    background: #FF5A00;
-    color: #120e0c;
+    --release-text: #ffffff;
+    /* --release-orange: #FF5A00;     the neon orange (switch back by swapping which of these two lines is active) */
+    --release-orange: #D6A93F;      /* gold. Other option: #c6a467 (softer gold) */
+    --release-pill: #120e0c;      /* the dark pills: "New Release" badge and "Stream now" button */
+    background: var(--release-orange);
+    color: var(--release-text);
   }
   .release-banner .release-badge{
-    background: #120e0c;
-    color: #FF5A00;
+    background: var(--release-pill);
+    color: var(--release-text);
   }
   .release-banner .release-title a{
-    color: #120e0c;
+    color: var(--release-text);
   }
   .release-banner .release-feat{
-    color: rgba(18,14,12,.9);
+    color: var(--release-text);
   }
   .release-banner .release-btn{
-    border-color: #120e0c;
-    color: #120e0c;
+    border-color: var(--release-text);
+    color: var(--release-text);
   }
   .release-banner .release-btn:hover,
   .release-banner .release-btn:focus-visible{
-    background: rgba(18,14,12,.14);
+    background: rgba(255,255,255,.2);
   }
   .release-banner .release-btn-primary{
-    background: #120e0c;
-    border-color: #120e0c;
-    color: #FF5A00;
+    background: var(--release-pill);
+    border-color: var(--release-pill);
+    color: var(--release-text);
   }
   .release-banner .release-btn-primary:hover,
   .release-banner .release-btn-primary:focus-visible{
     background: #2e1e16;
   }
   .release-banner a:focus-visible{
-    outline-color: #120e0c;
+    outline-color: var(--release-text);
   }
 
 
@@ -130,8 +136,8 @@
   }
   .release-banner .release-title a:hover,
   .release-banner .release-title a:focus-visible{
-    color: #120e0c;
-    text-decoration-color: #120e0c;
+    color: var(--release-text);
+    text-decoration-color: var(--release-text);
   }
   .release-banner .release-feat{
     margin-top: 6px;
