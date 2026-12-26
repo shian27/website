@@ -104,7 +104,7 @@
   <!-- <p class="logos-label reveal">Worked with</p> -->
   <ul class="logos-row reveal">
     <li><img src="https://djyptw0il8g53.cloudfront.net/Website/hago_logo.png" alt="Help A Girl Out" width="600" height="160" loading="lazy"></li>
-    <li><img src="https://djyptw0il8g53.cloudfront.net/Website/tubi_logo.png" alt="Help A Girl Out" width="600" height="160" loading="lazy"></li>
+    <li><img src="https://djyptw0il8g53.cloudfront.net/Website/tubi_logo.png" alt="Tubi" width="600" height="160" loading="lazy"></li>
     <li><img src="https://djyptw0il8g53.cloudfront.net/Website/york_logo.png" alt="York University" width="600" height="160" loading="lazy"></li>
     <li><img src="https://djyptw0il8g53.cloudfront.net/Website/cbc_gem_logo.png" alt="CBC Gem" width="600" height="160" loading="lazy"></li>
     <li><img src="https://djyptw0il8g53.cloudfront.net/Website/ecospark_logo.png" alt="EcoSpark" width="600" height="160" loading="lazy"></li>
@@ -158,11 +158,12 @@
     <!-- 2 · EcoSpark -->
     <article class="project reveal" id="project-ecospark">
       <div class="project-media">
-          <button type="button" class="pplay" data-youtube="3hSFUdKtcpQ" data-title="EcoSpark AGM Fundraising Campaign" data-meta="EcoSpark" style="--ar:1.7778" aria-label="Play video: EcoSpark AGM Fundraising Campaign">
-            <img class="yt-thumb" src="https://img.youtube.com/vi/3hSFUdKtcpQ/sddefault.jpg" alt="Play the EcoSpark video" width="640" height="360" loading="lazy" decoding="async">
-            <span class="card-play" aria-hidden="true"></span>
-          </button>
-        </div>
+        <button type="button" class="pplay" data-youtube="3hSFUdKtcpQ" data-title="EcoSpark AGM Fundraising Campaign" data-meta="EcoSpark" style="--ar:1.7778" aria-label="Play video: EcoSpark AGM Fundraising Campaign">
+          <img class="yt-thumb" src="https://img.youtube.com/vi/3hSFUdKtcpQ/sddefault.jpg" alt="Play the EcoSpark video" width="640" height="360" loading="lazy" decoding="async">
+          <span class="card-play" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="project-body">
         <p class="project-kicker">Nonprofit · Fundraising</p>
         <h3 class="project-title">EcoSpark AGM Fundraising Campaign</h3>
         <p class="project-role">Communications Specialist</p>
@@ -183,8 +184,8 @@
     <!-- 3 · Art Direction -->
     <article class="project reveal" id="project-art">
       <div class="project-media">
-        <a class="pplay" href="https://tubitv.com/movies/100003155/killer-coworker" target="_blank" rel="noopener" style="--ar:1.6" aria-label="Watch Killer Coworker on Tubi (opens in a new tab)">
-          <img src="/images/project-art-direction.svg" alt="Killer Coworker (2023), streaming on Tubi" width="1600" height="1000" loading="lazy" decoding="async">
+        <a class="pplay" data-autoratio href="https://tubitv.com/movies/100003155/killer-coworker" target="_blank" rel="noopener" style="--ar:1.7778" aria-label="Watch Killer Coworker on Tubi (opens in a new tab)">
+          <img src="https://djyptw0il8g53.cloudfront.net/Website/killer_coworker.jpg" onerror="this.onerror=null;this.src='/images/project-art-direction.svg';" alt="Killer Coworker (2023), streaming on Tubi" loading="lazy" decoding="async">
           <span class="card-play" aria-hidden="true"></span>
           <span class="pplay-badge">Watch on Tubi ↗</span>
         </a>
@@ -361,6 +362,22 @@
   <span>© 2026 Violet Grace</span>
   <a href="#top">Back to top ↑</a>
 </footer>
+
+<!-- Expanded video player (opens when a video thumbnail is clicked, at the video's own aspect ratio).
+     This block MUST stay on the page, just above the <script> line, or the videos will not open. -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+  <div class="lightbox-panel">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">Close ✕</button>
+    <div class="lightbox-media-frame">
+      <iframe class="lightbox-media" id="lightboxIframe" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen hidden></iframe>
+    </div>
+    <div class="lightbox-info">
+      <span id="lightboxTitle"></span>
+      <span id="lightboxMeta"></span>
+    </div>
+  </div>
+</div>
 
 <script src="/portfolio.js"></script>
 </body>
