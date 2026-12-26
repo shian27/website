@@ -332,3 +332,30 @@ button{ font-family: inherit; }
   .project:nth-child(even) .project-media{ order: 2; }                  /* alternate image side */
   .project-title{ font-size: clamp(1.9rem, 2.8vw, 2.5rem); }
 }
+
+
+/* ===== PROJECT VIDEO PLAYERS (thumbnail + play button; click opens the expanded player at the video's own ratio) ===== */
+.pplay{
+  --ar: 1.7778;
+  position: relative; display:block; width:100%; aspect-ratio: var(--ar); padding:0; border:0; cursor:pointer;
+  background: var(--card); border-radius: var(--radius); overflow:hidden; color: inherit; font: inherit; text-align:inherit;
+}
+.pplay img{ position:absolute; inset:0; width:100%; height:100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.pplay:hover img, .pplay:focus-visible img{ transform: scale(1.04); }
+.pplay:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+.card-play{
+  position:absolute; left:50%; top:50%; width: 58px; height: 58px; margin: -29px 0 0 -29px;
+  border-radius: 50%; background: rgba(13,13,15,.55); border: 1px solid rgba(255,255,255,.55);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: background .25s ease, transform .25s ease;
+}
+.card-play::after{
+  content:""; position:absolute; left: 23px; top: 17px;
+  border-left: 15px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent;
+}
+.pplay:hover .card-play, .pplay:focus-visible .card-play{ background: var(--accent); transform: scale(1.06); }
+.pplay-badge{
+  position:absolute; left: 12px; bottom: 12px; padding: 7px 12px; border-radius: 999px;
+  background: rgba(13,13,15,.72); border: 1px solid rgba(255,255,255,.4);
+  font-size: .78rem; font-weight: 600; letter-spacing: .04em; color: var(--ink);
+}
