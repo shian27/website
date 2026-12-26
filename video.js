@@ -40,10 +40,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // FEATURED: 4 projects (landscape by default)
   const FEATURED = [
-    { title: 'HAGO Documentary Interviews',   cat: 'Documentary',                  media: 'youtube', src: 'https://youtu.be/3kimG4Iu_Jc' },   // PLACEHOLDER (Her Health Her Power)
+    { title: 'HAGO Event Interviews',   cat: 'Interviews',                  media: 'youtube', src: 'https://youtu.be/3kimG4Iu_Jc' },   // PLACEHOLDER (Her Health Her Power)
     { title: 'Toronto Youth Poetry Slam',     cat: 'Event videography',            media: 'youtube', src: 'https://youtu.be/twhl9PNfvm0' },
     { title: 'Film Demo Reel',                cat: 'Showreel',                     media: 'video',   src: BASE + 'Director_Reel_2026.mp4' },
-    { title: 'Product Spec Commercial',       cat: 'Spec commercial · Coming soon', media: 'youtube', src: 'https://youtu.be/hzuE_k_lenQ' }   // PLACEHOLDER
+    { title: 'Trafalgar School Highlight Video',       cat: 'Interviews', media: 'youtube', src: 'https://youtu.be/xsxEstL7C60' }   // PLACEHOLDER
   ];
 
   // SOCIAL: 4 vertical videos (9:16 by default)
