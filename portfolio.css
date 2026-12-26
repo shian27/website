@@ -359,3 +359,20 @@ button{ font-family: inherit; }
   background: rgba(13,13,15,.72); border: 1px solid rgba(255,255,255,.4);
   font-size: .78rem; font-weight: 600; letter-spacing: .04em; color: var(--ink);
 }
+
+
+/* ===== DESKTOP ONLY (900px and wider): roomier hero, logo strip pushed lower. Phones and tablets are untouched. ===== */
+@media (min-width: 900px){
+  .hero{
+    min-height: min(86vh, 900px);
+    padding: clamp(96px, 12vh, 150px) var(--edge) clamp(110px, 14vh, 170px);
+  }
+  .hero-role{ margin-top: 22px; }
+  .hero-lead{ margin-top: 44px; line-height: 1.6; }
+  .hero-about{ margin-top: 22px; line-height: 1.85; max-width: 38em; }
+  .hero-stats{ margin-top: 52px; gap: clamp(40px, 5vw, 76px); }
+  .hero-stats strong{ margin-bottom: 4px; }
+  .hero-social{ margin-top: 52px; gap: 16px; }
+  .logos{ padding: 64px var(--edge) 130px; }
+  .logos-row{ gap: 36px 72px; }
+}
