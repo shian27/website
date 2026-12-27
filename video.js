@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { title: 'EcoSpark', cat: 'Social Video',          media: 'video', src: BASE2 + 'ecospark.mp4' }, 
     { title: 'The Watch Avenue: Beyond Time - a short film',   cat: 'Concept Film',            media: 'video', src: BASE2 + 'watch_v.mp4' },
     { title: 'Nasty Beast',   cat: 'Artist promo',            media: 'video', src: BASE + 'Nasty-Beast-Dance.mp4' },
-    { title: 'Mello: Picture Day',    cat: 'Concept Social Ad',        media: 'video', src: BASE + 'mello_v.mp4' },
+    { title: 'Mello: Picture Day',    cat: 'Concept Social Ad',        media: 'video', src: BASE + 'Mello_V.mp4' },
 
   ];
 
