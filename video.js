@@ -51,11 +51,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // SOCIAL: 4 vertical videos (9:16 by default)
   const SOCIAL = [
     { title: 'October', cat: 'Artist promo', media: 'video', src: BASE2 + 'oct_v2.mp4', ratio: 9 / 16 },
-    { title: 'How to use a pad',    cat: 'Help A Girl Out',        media: 'video', src: BASE2 + 'fibroids.mp4' },
-    { title: 'Mello: Picture Day',    cat: 'Product Concept',        media: 'video', src: BASE + 'mello_v.mp4' },
-    { title: 'EcoSpark', cat: 'Social video',          media: 'video', src: BASE2 + 'ecospark.mp4' }, 
-    { title: 'The Watch Avenue: Beyond Time - a short film',   cat: 'Product Concept',            media: 'video', src: BASE2 + 'watch_v.mp4' },
+    { title: 'Fibroids',    cat: 'Social Video',        media: 'video', src: BASE2 + 'fibroids.mp4' },
+    { title: 'Mello x Plushies',    cat: 'Concept Social Ad',        media: 'video', src: BASE2 + 'mello_v2.mp4' },
+    { title: 'EcoSpark', cat: 'Social Video',          media: 'video', src: BASE2 + 'ecospark.mp4' }, 
+    { title: 'The Watch Avenue: Beyond Time - a short film',   cat: 'Concept Film',            media: 'video', src: BASE2 + 'watch_v.mp4' },
     { title: 'Nasty Beast',   cat: 'Artist promo',            media: 'video', src: BASE + 'Nasty-Beast-Dance.mp4' },
+    { title: 'Mello: Picture Day',    cat: 'Concept Social Ad',        media: 'video', src: BASE + 'mello_v.mp4' },
 
   ];
 
