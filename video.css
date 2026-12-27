@@ -73,3 +73,12 @@
   .vcard-title{ font-size: 1.25rem; }
   .vgrid-social .vcard-title{ font-size: 1.08rem; }
 }
+
+/* ===== DESKTOP ONLY (900px and wider): wider page margins, smaller landscape (YouTube) players, social videos stay big.
+   Phones and tablets are untouched. To undo, delete this whole block. ===== */
+@media (min-width: 900px){
+  body{ --edge: clamp(80px, 13vw, 300px); }                 /* left/right margin for the whole page (header, sections, footer). Was about 10vw. */
+  .vgrid-featured{ max-width: 940px; }                      /* landscape players: narrower, so they come out smaller */
+  body > .vgrid-featured{ width: min(940px, calc(100% - 2 * var(--edge))); }   /* keeps the same margins if the grid sits directly in <body> */
+  .vgrid-social{ gap: 40px clamp(14px, 1.7vw, 24px); }      /* social videos keep the wider layout, so they stay the bigger ones */
+}
