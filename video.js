@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { title: 'The Watch Avenue: Beyond Time - a short film',              cat: 'Concept Commercial',           media: 'video', src: BASE2 + 'watch_small.mp4' },
     { title: 'Stigma Ends With Me',           cat: 'Documentary',                  media: 'youtube', src: 'https://www.youtube.com/watch?v=dGIsE19TICg&t=4s' }, 
     { title: 'Toronto Youth Poetry Slam',     cat: 'Event Videography',            media: 'youtube', src: 'https://youtu.be/twhl9PNfvm0' },
-    { title: 'Film Demo Reel',                cat: 'Showreel',                     media: 'video',   src: BASE + 'Director_Reel_2026.mp4' },
+    { title: 'Classroom Activity',                cat: 'Educational',                     media: 'youtube',   src: 'https://www.youtube.com/watch?v=L4UIccbI4HM' },
 
   ];
 
@@ -56,8 +56,8 @@ document.addEventListener('DOMContentLoaded', () => {
     { title: 'EcoSpark', cat: 'Social Video',          media: 'video', src: BASE2 + 'ecospark.mp4' }, 
     { title: 'The Watch Avenue: Beyond Time - a short film',   cat: 'Concept Film',            media: 'video', src: BASE2 + 'watch_v.mp4' },
     { title: 'Nasty Beast',   cat: 'Artist promo',            media: 'video', src: BASE + 'Nasty-Beast-Dance.mp4' },
-    { title: 'Mello: Picture Day',    cat: 'Concept Social Ad',        media: 'video', src: BASE + 'Mello_V.mp4' },
-
+    { title: 'Mello: Picture Day',    cat: 'Concept Social Ad',        media: 'video', src: BASE2 + 'mello_v1.mp4' },
+    { title: 'Mello: Picture Day',    cat: 'Concept Social Ad',        media: 'video', src: BASE2 + 'mello_v1.mp4' },
   ];
 
   const LANDSCAPE = 16 / 9, PORTRAIT = 9 / 16;
