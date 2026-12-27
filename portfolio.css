@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Spectral:wght@400;500&display=swap");   /* Poppins Light + Spectral, so the HTML links do not need changing */
 /* ==========================================================================
    VIOLET GRACE — Client Work  ·  Redesign
    Dark space-grey, image-first, all text centered, thin edge margins.
@@ -16,8 +17,10 @@
   --bg-alt:    #141416;
   --card:      #1a1b1e;
   --ink:       #F4F4F2;   /* main text */
-  --soft:      #CFD0D4;   /* paragraph text */
-  --muted:     #9B9DA4;
+  /* --soft:      #CFD0D4; ORIGINAL */
+  --soft:      #E2E3E6;   /* paragraph text (lighter grey) */
+  /* --muted:     #9B9DA4; ORIGINAL */
+  --muted:     #BBBDC3;   /* secondary text (lighter grey) */
   --accent:    #5AA6F2;   /* friendly blue accent */
   --on-accent: #0A1626;   /* dark text used on top of the blue */
   --line:      rgba(255,255,255,0.12);
@@ -36,7 +39,8 @@ body{
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font);
-  font-weight: 400;
+  /* font-weight: 400; ORIGINAL */
+  font-weight: 300;                   /* lighter body text (Poppins Light) */
   line-height: 1.55;
   text-align: center;                 /* everything centered */
   -webkit-font-smoothing: antialiased;
@@ -376,3 +380,80 @@ button{ font-family: inherit; }
   .logos{ padding: 64px var(--edge) 130px; }
   .logos-row{ gap: 36px 72px; }
 }
+
+/* ==========================================================================
+   TITLE FONT TEST  ·  shared by portfolio.html and video.html
+   HOW TO TEST: only ONE font line below is active. To try another font, comment out the active
+   line (add the slash-star before it and star-slash after it), then un-comment the line you
+   want (delete its slash-star and star-slash). Save, refresh the page.
+   (Title font only. Body font stays Poppins.)
+   NOTE: the page now only loads Spectral. To test another font, add it back to the Google Fonts <link> in the HTML.
+   ========================================================================== */
+:root{
+  /* --font-display: "Playfair Display", Georgia, serif; --display-weight: 700; --display-ls: -.01em; */   /* 1. Playfair Display */
+  /* --font-display: "Cormorant Garamond", Georgia, serif; --display-weight: 700; --display-ls: -.005em; */   /* 2. Cormorant Garamond */
+  /* --font-display: "Bodoni Moda", Georgia, serif; --display-weight: 700; --display-ls: -.01em; */   /* 3. Bodoni Moda */
+  /* --font-display: "DM Serif Display", Georgia, serif; --display-weight: 400; --display-ls: -.005em; */   /* 4. DM Serif Display */
+  /* --font-display: "Cinzel", Georgia, serif; --display-weight: 700; --display-ls: 0.02em; */   /* 5. Cinzel */
+  /* --font-display: "Fraunces", Georgia, serif; --display-weight: 700; --display-ls: -.015em; */   /* 6. Fraunces */
+  /* --font-display: "Libre Baskerville", Georgia, serif; --display-weight: 700; --display-ls: -.01em; */   /* 7. Libre Baskerville */
+  /* --font-display: "Abril Fatface", Georgia, serif; --display-weight: 400; --display-ls: 0; */   /* 8. Abril Fatface */
+  /* --font-display: "Gloock", Georgia, serif; --display-weight: 400; --display-ls: -.005em; */   /* 9. Gloock */
+  /* --font-display: "Prata", Georgia, serif; --display-weight: 400; --display-ls: 0; */   /* 10. Prata */
+  /* --font-display: "Marcellus", Georgia, serif; --display-weight: 400; --display-ls: 0.01em; */   /* 11. Marcellus */
+  /* --font-display: "Instrument Serif", Georgia, serif; --display-weight: 400; --display-ls: -.01em; */   /* 12. Instrument Serif */
+  /* --font-display: "Young Serif", Georgia, serif; --display-weight: 400; --display-ls: -.005em; */   /* 13. Young Serif */
+  /* --font-display: "Spectral", Georgia, serif; --display-weight: 500; --display-ls: -.01em; */   /* Spectral 500 */
+  --font-display: "Spectral", Georgia, serif; --display-weight: 400; --display-ls: -.01em;   /* 14. Spectral (ACTIVE: weight 400) */
+  /* --font-display: "Rufina", Georgia, serif; --display-weight: 700; --display-ls: -.005em; */   /* 15. Rufina */
+}
+body .hero-name, body .video-title, body .section-heading h2, body .connect-title,
+body .vsection-head h2, body .video-connect h2, body .project-title, body h1, body h2{
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-ls);
+  line-height: 1.08;
+}
+
+/* ===== BODY / SECONDARY TEXT: about 1.5px smaller than before (still a little bigger than the original). Title font is separate. ===== */
+body .hero-lead{ font-size: 1.03rem; }
+body .hero-about{ font-size: .97rem; }
+body .section-sub{ font-size: clamp(.9rem, 3.5vw, 1.1rem); }
+body .job-role{ font-size: 1.13rem; }
+body .job-org{ font-size: .95rem; }
+body .job-date{ font-size: .85rem; }
+body .job li{ font-size: .92rem; }
+body .job-note{ font-size: .9rem; }
+body .project-role{ font-size: .93rem; }
+body .project-story dd{ font-size: .92rem; }
+body .project-tools{ font-size: .83rem; }
+body .project-links{ font-size: .87rem; }
+@media (min-width: 900px){
+  body .hero-about{ font-size: 1.05rem; }
+}
+
+/* ===== TITLE SIZES (portfolio page): smaller, to suit the Spectral serif ===== */
+body .hero-name{ font-size: clamp(2.1rem, 9.5vw, 3.4rem); }                  /* was clamp(2.5rem, 12vw, 4.4rem) */
+body .section-heading h2{ font-size: clamp(1.6rem, 6.4vw, 2.7rem); }        /* was clamp(2rem, 9vw, 4.6rem) */
+body .connect-title{ font-size: clamp(1.7rem, 7.2vw, 3.4rem); }             /* was clamp(2.4rem, 12vw, 6rem) */
+body .project-title{ font-size: clamp(1.45rem, 5.8vw, 1.9rem); }            /* was clamp(1.65rem, 7vw, 2.4rem) */
+@media (min-width: 900px){
+  body .project-title{ font-size: clamp(1.6rem, 2.3vw, 2rem); }             /* was clamp(1.9rem, 2.8vw, 2.5rem) */
+}
+
+/* ===== MENU FONT (both pages): Spectral 400 ===== */
+body .main-nav, body .header-socials, body .mobile-menu a, body .mobile-socials, body .mobile-menu-close{
+  font-family: "Spectral", Georgia, serif; font-weight: 400; letter-spacing: .01em;
+}
+body .main-nav{ font-size: 1.05rem; }
+body .header-socials{ font-size: 1.05rem; }
+body .mobile-menu a{ font-size: 1.85rem; letter-spacing: 0; }
+body .mobile-socials{ font-size: 1.05rem; }
+
+/* ===== LIGHTER BODY WEIGHTS: body text 300, and 100-200 lighter where text was bold ===== */
+body .hero-lead{ font-weight: 500; }            /* was 700 */
+body .hero-role{ font-weight: 500; }            /* was 600 */
+body .job-role{ font-weight: 500; }             /* was 600 */
+body .section-sub strong{ font-weight: 500; }   /* was 600 */
+body .project-links{ font-weight: 400; }        /* was 500 */
+body .contact-form input, body .contact-form textarea{ font-weight: 300; }   /* was 400 */
