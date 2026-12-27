@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // FEATURED: 4 projects (landscape by default)
   const FEATURED = [
-    { title: 'The Watch Avenue: Beyond Time - a short film',              cat: 'Concept Commercial',           media: 'youtube', src: BASE2 + 'watch_small.mp4' },
+    { title: 'The Watch Avenue: Beyond Time - a short film',              cat: 'Concept Commercial',           media: 'video', src: BASE2 + 'watch_small.mp4' },
     { title: 'Stigma Ends With Me',           cat: 'Documentary',                  media: 'youtube', src: 'https://www.youtube.com/watch?v=dGIsE19TICg&t=4s' }, 
     { title: 'Toronto Youth Poetry Slam',     cat: 'Event Videography',            media: 'youtube', src: 'https://youtu.be/twhl9PNfvm0' },
     { title: 'Film Demo Reel',                cat: 'Showreel',                     media: 'video',   src: BASE + 'Director_Reel_2026.mp4' },
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const SOCIAL = [
     { title: 'October', cat: 'Artist promo', media: 'video', src: BASE2 + 'oct_v2.mp4', ratio: 9 / 16 },
     { title: 'How to use a pad',    cat: 'Help A Girl Out',        media: 'video', src: BASE2 + 'fibroids.mp4' },
-    { title: 'Mello: Picture Day',    cat: 'Product Concept',        media: 'video', src: BASE + 'mello_v2.mp4' },
+    { title: 'Mello: Picture Day',    cat: 'Product Concept',        media: 'video', src: BASE + 'mello_v.mp4' },
     { title: 'EcoSpark', cat: 'Social video',          media: 'video', src: BASE2 + 'ecospark.mp4' }, 
     { title: 'The Watch Avenue: Beyond Time - a short film',   cat: 'Product Concept',            media: 'video', src: BASE2 + 'watch_v.mp4' },
     { title: 'Nasty Beast',   cat: 'Artist promo',            media: 'video', src: BASE + 'Nasty-Beast-Dance.mp4' },
