@@ -82,3 +82,28 @@
   body > .vgrid-featured{ width: min(940px, calc(100% - 2 * var(--edge))); }   /* keeps the same margins if the grid sits directly in <body> */
   .vgrid-social{ gap: 40px clamp(14px, 1.7vw, 24px); }      /* social videos keep the wider layout, so they stay the bigger ones */
 }
+
+/* ===== BODY / SECONDARY TEXT on the video page: about 1.5px smaller ===== */
+body .video-sub{ font-size: clamp(.9rem, 3.7vw, 1.15rem); }
+body .vsection-sub{ font-size: .93rem; }
+body .vcard-title{ font-size: 1rem; }
+body .vgrid-social .vcard-title{ font-size: .85rem; }
+body .video-connect p{ font-size: .97rem; }
+@media (min-width: 900px){
+  body .vcard-title{ font-size: 1.1rem; }
+  body .vgrid-social .vcard-title{ font-size: .93rem; }
+}
+
+/* ===== TITLE SIZES (video page). Font itself is set in portfolio.css: Spectral 500 ===== */
+body .video-title{ font-size: clamp(1.8rem, 8vw, 3.4rem); }                 /* page title (was clamp(2.1rem, 10vw, 4.4rem)) */
+body .vsection-head h2{ font-size: clamp(1.4rem, 5.6vw, 2rem); }            /* section titles: Social videos, Filmmaker Reel (was clamp(1.65rem, 7vw, 2.6rem)) */
+body .video-connect h2{ font-size: clamp(1.5rem, 6.2vw, 2.4rem); }          /* "Have a project in mind?" (was clamp(1.8rem, 8vw, 3.4rem)) */
+
+/* ===== FILMMAKER REEL: one stand-alone player. Same width as the featured videos on desktop, full width on phones. =====
+   video.js sets --ar from the video's real size, so it is never stretched or cropped. */
+.reel-frame{
+  --ar: 1.7778;
+  position: relative; width: min(100%, 940px, calc(var(--ar) * 80vh)); margin: 0 auto;   /* a tall (vertical) reel is capped so it never gets huge */
+  aspect-ratio: var(--ar); background: #000; border-radius: var(--radius); overflow: hidden;
+}
+.reel-frame video{ position:absolute; inset:0; width:100%; height:100%; object-fit: contain; background:#000; }
