@@ -37,21 +37,26 @@ document.addEventListener('DOMContentLoaded', () => {
      Videos marked "PLACEHOLDER" are stand-ins using your existing files.
      ===================================================================== */
   const BASE = 'https://d2xzwkti23clo4.cloudfront.net/videos/';   // later: your own CloudFront address
+  const BASE2 = 'https://djyptw0il8g53.cloudfront.net/Website/'
 
   // FEATURED: 4 projects (landscape by default)
   const FEATURED = [
-    { title: 'HAGO Documentary Interviews',   cat: 'Documentary',                  media: 'youtube', src: 'https://youtu.be/3kimG4Iu_Jc' },   // PLACEHOLDER (Her Health Her Power)
-    { title: 'Toronto Youth Poetry Slam',     cat: 'Event videography',            media: 'youtube', src: 'https://youtu.be/twhl9PNfvm0' },
+    { title: 'The Watch Avenue: Beyond Time - a short film',              cat: 'Concept Commercial',           media: 'youtube', src: BASE2 + 'watch_small.mp4' },
+    { title: 'Stigma Ends With Me',           cat: 'Documentary',                  media: 'youtube', src: 'https://www.youtube.com/watch?v=dGIsE19TICg&t=4s' }, 
+    { title: 'Toronto Youth Poetry Slam',     cat: 'Event Videography',            media: 'youtube', src: 'https://youtu.be/twhl9PNfvm0' },
     { title: 'Film Demo Reel',                cat: 'Showreel',                     media: 'video',   src: BASE + 'Director_Reel_2026.mp4' },
-    { title: 'Product Spec Commercial',       cat: 'Spec commercial · Coming soon', media: 'youtube', src: 'https://youtu.be/hzuE_k_lenQ' }   // PLACEHOLDER
+
   ];
 
   // SOCIAL: 4 vertical videos (9:16 by default)
   const SOCIAL = [
-    { title: 'HAGO',    cat: 'Help A Girl Out',        media: 'video', src: BASE + 'PAD_V.mp4' },
-    { title: 'EcoSpark', cat: 'Social video',          media: 'video', src: BASE + 'NN_Canada1.mp4' },            // PLACEHOLDER
-    { title: 'Music',   cat: 'Music promo',            media: 'video', src: BASE + 'Nasty-Beast-Dance.mp4' },
-    { title: 'Product', cat: 'Product video · Coming soon', media: 'video', src: BASE + 'October_V2.mp4', ratio: 9 / 16 } // PLACEHOLDER (forced vertical)
+    { title: 'October', cat: 'Artist promo', media: 'video', src: BASE2 + 'oct_v2.mp4', ratio: 9 / 16 },
+    { title: 'How to use a pad',    cat: 'Help A Girl Out',        media: 'video', src: BASE2 + 'fibroids.mp4' },
+    { title: 'Mello: Picture Day',    cat: 'Product Concept',        media: 'video', src: BASE + 'mello_v2.mp4' },
+    { title: 'EcoSpark', cat: 'Social video',          media: 'video', src: BASE2 + 'ecospark.mp4' }, 
+    { title: 'The Watch Avenue: Beyond Time - a short film',   cat: 'Product Concept',            media: 'video', src: BASE2 + 'watch_v.mp4' },
+    { title: 'Nasty Beast',   cat: 'Artist promo',            media: 'video', src: BASE + 'Nasty-Beast-Dance.mp4' },
+
   ];
 
   const LANDSCAPE = 16 / 9, PORTRAIT = 9 / 16;
