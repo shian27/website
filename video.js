@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     { title: 'Stigma Ends With Me',           cat: 'Documentary',                  media: 'youtube', src: 'https://www.youtube.com/watch?v=dGIsE19TICg&t=4s' }, 
     { title: 'Toronto Youth Poetry Slam',     cat: 'Event Moments',            media: 'youtube', src: 'https://youtu.be/twhl9PNfvm0' },
-    { title: 'The Watch Avenue: Beyond Time - a short film',              cat: 'Concept Film',           media: 'video', src: BASE2 + 'watch_small.mp4' },
+    { title: 'The Watch Avenue: Beyond Time - a short film',              cat: 'Product Film - Concept',           media: 'video', src: BASE2 + 'watch_small.mp4' },
     { title: 'How To Activity',                cat: 'Educational Social',                     media: 'youtube',   src: 'https://www.youtube.com/watch?v=L4UIccbI4HM' },
     { title: 'Scion',           cat: 'Music Film',                  media: 'youtube', src: 'https://www.youtube.com/watch?v=q5TvFIaJNUw' }, 
     { title: 'Shatter',           cat: 'Performance Video',                  media: 'youtube', src: 'https://www.youtube.com/watch?v=tPTjn0QMPFU' }, 
@@ -54,11 +54,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const SOCIAL = [
     { title: 'October', cat: 'Artist promo', media: 'video', src: BASE2 + 'oct_v2.mp4', ratio: 9 / 16 },
     { title: 'Fibroids',    cat: 'Social Video',        media: 'video', src: BASE2 + 'fibroids.mp4' },
-    { title: 'Mello x Plushies',    cat: 'Concept Social Ad',        media: 'video', src: BASE2 + 'mello_v2.mp4' },
+    { title: 'Mello x Plushies',    cat: 'Social Ad - Concept',        media: 'video', src: BASE2 + 'mello_v2.mp4' },
     { title: 'EcoSpark', cat: 'Social Video',          media: 'video', src: BASE2 + 'ecospark.mp4' }, 
     { title: 'The Watch Avenue: Beyond Time - a short film',   cat: 'Concept Film',            media: 'video', src: BASE2 + 'watch_v.mp4' },
     { title: 'Nasty Beast',   cat: 'Artist promo',            media: 'video', src: BASE + 'Nasty-Beast-Dance.mp4' },
-    { title: 'Mello: Picture Day',    cat: 'Concept Social Ad',        media: 'video', src: BASE2 + 'mello_v1.mp4' },
+    { title: 'Mello: Picture Day',    cat: 'Social Ad - Concept',        media: 'video', src: BASE2 + 'mello_v1.mp4' },
     { title: 'Mello: Picture Day',    cat: 'Concept Social Ad',        media: 'video', src: BASE2 + 'mello_v1.mp4' },
   ];
 
