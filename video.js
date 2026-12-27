@@ -40,10 +40,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // FEATURED: 4 projects (landscape by default)
   const FEATURED = [
-    { title: 'HAGO Event Interviews',   cat: 'Interviews',                  media: 'youtube', src: 'https://youtu.be/3kimG4Iu_Jc' },   // PLACEHOLDER (Her Health Her Power)
+    { title: 'HAGO Documentary Interviews',   cat: 'Documentary',                  media: 'youtube', src: 'https://youtu.be/3kimG4Iu_Jc' },   // PLACEHOLDER (Her Health Her Power)
     { title: 'Toronto Youth Poetry Slam',     cat: 'Event videography',            media: 'youtube', src: 'https://youtu.be/twhl9PNfvm0' },
     { title: 'Film Demo Reel',                cat: 'Showreel',                     media: 'video',   src: BASE + 'Director_Reel_2026.mp4' },
-    { title: 'Trafalgar School Highlight Video',       cat: 'Interviews', media: 'youtube', src: 'https://youtu.be/xsxEstL7C60' }   // PLACEHOLDER
+    { title: 'Product Spec Commercial',       cat: 'Spec commercial · Coming soon', media: 'youtube', src: 'https://youtu.be/hzuE_k_lenQ' }   // PLACEHOLDER
   ];
 
   // SOCIAL: 4 vertical videos (9:16 by default)
@@ -126,6 +126,24 @@ document.addEventListener('DOMContentLoaded', () => {
   build(SOCIAL, document.getElementById('socialGrid'), PORTRAIT);
 
   /* =====================================================================
+     FILMMAKER REEL — one stand-alone player. To change the video, edit REEL below.
+     ===================================================================== */
+  const REEL = BASE + 'Director_Reel_2026.mp4';   // later: your final reel
+  const REEL_POSTER = '';                          // optional: the address of a cover image (.jpg), or leave empty
+  const reelVideo = document.getElementById('reelVideo');
+  const reelFrame = document.getElementById('reelFrame');
+  if (reelVideo && reelFrame) {
+    if (REEL_POSTER) reelVideo.poster = REEL_POSTER;
+    reelVideo.src = REEL + '#t=0.5';                // shows a frame from 0.5s as the cover until you press play
+    reelVideo.addEventListener('loadedmetadata', () => {
+      if (reelVideo.videoWidth && reelVideo.videoHeight) {
+        reelFrame.style.setProperty('--ar', (reelVideo.videoWidth / reelVideo.videoHeight).toFixed(4));   // its own shape
+      }
+    }, { once: true });
+    reelVideo.addEventListener('error', () => console.warn(`[video page] Reel failed to load: ${REEL} — check the address and the capital letters.`), { once: true });
+  }
+
+  /* =====================================================================
      EXPANDED PLAYER — media is only fetched when a card is opened
      ===================================================================== */
   const lightbox = document.getElementById('lightbox');
@@ -142,6 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function openItem(item) {
     lbTitle.textContent = item.title;
     lbMeta.textContent = item.cat;
+    if (reelVideo) reelVideo.pause();
     resetMedia();
     lbFrame.style.setProperty('--lb-ar', item.ratio.toFixed(4));     // opens at the video's own shape
     if (item.media === 'youtube') {
