@@ -43,11 +43,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const FEATURED = [
     
     { title: 'Stigma Ends With Me',           cat: 'Documentary',                  media: 'youtube', src: 'https://www.youtube.com/watch?v=dGIsE19TICg&t=4s' }, 
-    { title: 'Toronto Youth Poetry Slam',     cat: 'Event Videography',            media: 'youtube', src: 'https://youtu.be/twhl9PNfvm0' },
-    { title: 'The Watch Avenue: Beyond Time - a short film',              cat: 'Concept Commercial',           media: 'video', src: BASE2 + 'watch_small.mp4' },
-    { title: 'Classroom Activity',                cat: 'Educational',                     media: 'youtube',   src: 'https://www.youtube.com/watch?v=L4UIccbI4HM' },
-    { title: 'Scion - Film',           cat: 'Music Film',                  media: 'youtube', src: 'https://www.youtube.com/watch?v=q5TvFIaJNUw' }, 
-    { title: 'Shatter',           cat: 'Music Video',                  media: 'youtube', src: 'https://www.youtube.com/watch?v=tPTjn0QMPFU' }, 
+    { title: 'Toronto Youth Poetry Slam',     cat: 'Event Moments',            media: 'youtube', src: 'https://youtu.be/twhl9PNfvm0' },
+    { title: 'The Watch Avenue: Beyond Time - a short film',              cat: 'Concept Film',           media: 'video', src: BASE2 + 'watch_small.mp4' },
+    { title: 'How To Activity',                cat: 'Educational Social',                     media: 'youtube',   src: 'https://www.youtube.com/watch?v=L4UIccbI4HM' },
+    { title: 'Scion',           cat: 'Music Film',                  media: 'youtube', src: 'https://www.youtube.com/watch?v=q5TvFIaJNUw' }, 
+    { title: 'Shatter',           cat: 'Performance Video',                  media: 'youtube', src: 'https://www.youtube.com/watch?v=tPTjn0QMPFU' }, 
   ];
 
   // SOCIAL: 4 vertical videos (9:16 by default)
