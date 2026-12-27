@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Spectral:wght@400;500&family=Gloock&display=swap");   /* loads the title fonts, so video.html needs no change */
 /* ==========================================================================
    VIOLET GRACE — Video page  ·  loads AFTER portfolio.css (same colours, fonts, header, footer, expanded player)
    MOBILE-FIRST. Two grids of players:
@@ -107,3 +108,18 @@ body .video-connect h2{ font-size: clamp(1.5rem, 6.2vw, 2.4rem); }          /* "
   aspect-ratio: var(--ar); background: #000; border-radius: var(--radius); overflow: hidden;
 }
 .reel-frame video{ position:absolute; inset:0; width:100%; height:100%; object-fit: contain; background:#000; }
+
+/* ===== VIDEO PAGE TITLE FONT (self-contained: only this file is needed) =====
+   Active: Spectral 400. To try another, comment out the active line (slash-star ... star-slash)
+   and un-comment one of the lines below it. */
+:root{
+  --vtitle-font: "Spectral", Georgia, serif; --vtitle-weight: 400; --vtitle-ls: -.01em;
+  /* --vtitle-font: "Spectral", Georgia, serif; --vtitle-weight: 500; --vtitle-ls: -.01em; */
+  /* --vtitle-font: "Gloock", Georgia, serif; --vtitle-weight: 400; --vtitle-ls: -.005em; */
+}
+body .video-title, body .vsection-head h2, body .video-connect h2, body h1, body h2{
+  font-family: var(--vtitle-font);
+  font-weight: var(--vtitle-weight);
+  letter-spacing: var(--vtitle-ls);
+  line-height: 1.1;
+}
