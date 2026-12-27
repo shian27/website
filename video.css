@@ -123,3 +123,6 @@ body .video-title, body .vsection-head h2, body .video-connect h2, body h1, body
   letter-spacing: var(--vtitle-ls);
   line-height: 1.1;
 }
+
+/* ===== LIGHTER BODY WEIGHTS (video page) ===== */
+body .vcard-title{ font-weight: 500; }   /* was 600 */
