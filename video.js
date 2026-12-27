@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { title: 'The Watch Avenue: Beyond Time - a short film',   cat: 'Concept Film',            media: 'video', src: BASE2 + 'watch_v.mp4' },
     { title: 'Nasty Beast',   cat: 'Artist promo',            media: 'video', src: BASE + 'Nasty-Beast-Dance.mp4' },
     { title: 'Mello: Picture Day',    cat: 'Social Ad - Concept',        media: 'video', src: BASE2 + 'mello_v1.mp4' },
-    { title: 'Mello: Picture Day',    cat: 'Concept Social Ad',        media: 'video', src: BASE2 + 'mello_v1.mp4' },
+    { title: 'Inkbox Temporary Tattoo Pen',    cat: 'Product UGC - Concept',        media: 'video', src: BASE2 + 'inkbox.mp4' },
   ];
 
   const LANDSCAPE = 16 / 9, PORTRAIT = 9 / 16;
