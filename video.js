@@ -53,10 +53,11 @@ document.addEventListener('DOMContentLoaded', () => {
     { title: 'How To Activity',                cat: 'Educational',                     media: 'youtube',   src: 'https://www.youtube.com/watch?v=L4UIccbI4HM' },
     { title: 'The Watch Avenue: Beyond Time - a short film',              cat: 'Product Film - Concept',           media: 'video', src: BASE2 + 'watch_small.mp4' },
     { title: 'Toronto Youth Poetry Slam',     cat: 'Event',            media: 'youtube', src: 'https://youtu.be/twhl9PNfvm0' },
+
     
-    { title: 'Scion',           cat: 'Music Film',                  media: 'youtube', src: 'https://www.youtube.com/watch?v=q5TvFIaJNUw' }, 
-    { title: 'Shatter',           cat: 'Performance',                  media: 'youtube', src: 'https://www.youtube.com/watch?v=tPTjn0QMPFU' }, 
-    { title: 'Travel Vlog',           cat: 'Lifestyle',                  media: 'youtube', src: 'https://youtu.be/uW_S6QePdiY' }, 
+    //{ title: 'Scion',           cat: 'Music Film',                  media: 'youtube', src: 'https://www.youtube.com/watch?v=q5TvFIaJNUw' }, 
+    //{ title: 'Shatter',           cat: 'Performance',                  media: 'youtube', src: 'https://www.youtube.com/watch?v=tPTjn0QMPFU' }, 
+    //{ title: 'Travel Vlog',           cat: 'Lifestyle',                  media: 'youtube', src: 'https://youtu.be/uW_S6QePdiY' }, 
     
   ];
 
