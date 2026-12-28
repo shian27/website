@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const SOCIAL = [
     { title: 'October', cat: 'Artist promo', media: 'video', src: BASE2 + 'oct_v2.mp4', ratio: 9 / 16 },
     { title: 'Fibroids',    cat: 'Social Video',        media: 'video', src: BASE2 + 'fibroids.mp4' },
-    { title: 'Eco Wisdom', cat: 'Event', media: 'video', src: BASE2 + 'ecowisdom_v1.mp4', ratio: 9 / 16 },
+    { title: 'Eco Wisdom', cat: 'Event', media: 'video', src: BASE2 + 'ecowisdom_v1.mp4'},
     { title: 'Mello x Plushies',    cat: 'Social Ad - Concept',        media: 'video', src: BASE2 + 'mello_v2.mp4', ratio: 9 / 16 },
     { title: 'EcoSpark', cat: 'Social Video',          media: 'video', src: BASE2 + 'ecospark.mp4', ratio: 9 / 16 }, 
     { title: 'The Watch Avenue: Beyond Time - a short film',   cat: 'Concept Film',            media: 'video', src: BASE2 + 'watch_v.mp4' },
