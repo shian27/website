@@ -62,12 +62,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // SOCIAL: 4 vertical videos (9:16 by default)
   const SOCIAL = [
-    { title: 'October', cat: 'Artist promo', media: 'video', src: BASE2 + 'oct_v2.mp4', ratio: 9 / 16 },
+    
     { title: 'Fibroids',    cat: 'Social Video',        media: 'video', src: BASE2 + 'fibroids.mp4' },
-    { title: 'Eco Wisdom', cat: 'Event', media: 'video', src: BASE2 + 'ecowisdom_v1.mp4'},
+    { title: 'EcoWisdom', cat: 'Event', media: 'video', src: BASE2 + 'ecowisdom_v1.mp4'},
+    { title: 'The Watch Avenue: Beyond Time - a short film',   cat: 'Concept Film',            media: 'video', src: BASE2 + 'watch_v.mp4' },
+    
     { title: 'Mello x Plushies',    cat: 'Social Ad - Concept',        media: 'video', src: BASE2 + 'mello_v2.mp4', ratio: 9 / 16 },
     { title: 'EcoSpark', cat: 'Social Video',          media: 'video', src: BASE2 + 'ecospark.mp4', ratio: 9 / 16 }, 
-    { title: 'The Watch Avenue: Beyond Time - a short film',   cat: 'Concept Film',            media: 'video', src: BASE2 + 'watch_v.mp4' },
+    { title: 'October', cat: 'Artist promo', media: 'video', src: BASE2 + 'oct_v2.mp4', ratio: 9 / 16 },
+    
     { title: 'Nasty Beast',   cat: 'Artist promo',            media: 'video', src: BASE + 'Nasty-Beast-Dance.mp4', ratio: 9 / 16 },
     { title: 'Mello: Picture Day',    cat: 'Social Ad - Concept',        media: 'video', src: BASE2 + 'mello_v1.mp4', ratio: 9 / 16 },
     { title: 'Inkbox Temporary Tattoo Pen',    cat: 'Product UGC - Concept',        media: 'video', src: BASE2 + 'inkbox1.mp4' },
