@@ -157,16 +157,22 @@ body .vcard-title{ font-weight: 500; }   /* was 600 */
 }
 
 /* ==========================================================================
-   DESKTOP TWEAK (900px and wider): slightly smaller page margins, bigger thumbnails, a touch more space between videos.
+   DESKTOP TWEAK (900px and wider): smaller page margins, bigger thumbnails, comfortable space between videos.
    Phones and tablets are unchanged. These lines come last, so they override the older values above.
-   Before: margins clamp(80px, 13vw, 300px) | featured block 860px | social block 700px | gaps 56px 44px
+   Earlier versions: margins clamp(80px, 13vw, 300px), then clamp(64px, 10vw, 240px) | featured block 860px, then 1080px | social block 700px, then 900px
    ========================================================================== */
 @media (min-width: 900px){
-  body{ --edge: clamp(64px, 10vw, 240px); }                                                        /* page margins (smaller) */
-  .vgrid-featured{ max-width: 1080px; gap: 64px 52px; }                                            /* horizontal videos: bigger block, more space between */
-  .vgrid-social{ max-width: 900px; gap: 64px 52px; }                                               /* vertical videos: bigger block, more space between */
-  body > .vgrid-featured{ width: min(1080px, calc(100% - 2 * var(--edge))); }
-  body .vgrid-featured .vcard-title{ font-size: 1.05rem; }
-  body .vgrid-social .vcard-title{ font-size: 1rem; }
-  .reel-frame{ width: min(100%, 1080px, calc(var(--ar) * 80vh)); }                                 /* reel lines up with the featured block */
+  body{ --edge: clamp(48px, 7vw, 160px); }                                                         /* page margins (smaller) */
+  .vgrid-featured{ max-width: 1240px; gap: 68px 56px; }                                            /* horizontal videos: 3 per row, bigger */
+  .vgrid-social{ max-width: 1000px; gap: 68px 56px; }                                              /* vertical videos: 3 per row, bigger */
+  body > .vgrid-featured{ width: min(1240px, calc(100% - 2 * var(--edge))); }
+  body .vgrid-featured .vcard-title{ font-size: 1.08rem; }
+  body .vgrid-social .vcard-title{ font-size: 1.02rem; }
+  .reel-frame{ width: min(100%, 1240px, calc(var(--ar) * 80vh)); }                                 /* reel lines up with the featured block */
 }
+
+/* OPTIONAL, phones only: smaller side margins (a bit bigger thumbnails). Remove the slash-stars to try it.
+@media (max-width: 899px){
+  body{ --edge: clamp(20px, 6vw, 40px); }
+}
+*/
