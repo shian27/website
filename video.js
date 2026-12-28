@@ -42,8 +42,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // FEATURED: 4 projects (landscape by default)
   const FEATURED = [
     
-    { title: '2nd International Conference on Forest Therapy - UBC',           cat: 'Conference',                  media: 'youtube', src: 'https://youtu.be/XHPO4dJtEaM' }, 
-    { title: 'Advancing Comprehensive Sexuality Education - Ottawa',     cat: 'Conference',            media: 'youtube', src: 'https://www.youtube.com/watch?v=hzuE_k_lenQ' },
+    // { title: '2nd International Conference on Forest Therapy - UBC',           cat: 'Conference',                  media: 'youtube', src: 'https://youtu.be/XHPO4dJtEaM' }, 
+    // { title: 'Advancing Comprehensive Sexuality Education - Ottawa',     cat: 'Conference',            media: 'youtube', src: 'https://www.youtube.com/watch?v=hzuE_k_lenQ' },
     
     { title: 'Stigma Ends With Me',           cat: 'Documentary',                  media: 'youtube', src: 'https://www.youtube.com/watch?v=dGIsE19TICg&t=4s' }, 
     { title: 'What is Citizen Science',     cat: 'Testimonials',            media: 'youtube', src: 'https://www.youtube.com/watch?v=3hSFUdKtcpQ&t=37s' },
@@ -62,11 +62,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const SOCIAL = [
     { title: 'October', cat: 'Artist promo', media: 'video', src: BASE2 + 'oct_v2.mp4', ratio: 9 / 16 },
     { title: 'Fibroids',    cat: 'Social Video',        media: 'video', src: BASE2 + 'fibroids.mp4' },
-    { title: 'Mello x Plushies',    cat: 'Social Ad - Concept',        media: 'video', src: BASE2 + 'mello_v2.mp4' },
-    { title: 'EcoSpark', cat: 'Social Video',          media: 'video', src: BASE2 + 'ecospark.mp4' }, 
+    { title: 'Eco Wisdom', cat: 'Event', media: 'video', src: BASE2 + 'ecowisdom_v1.mp4', ratio: 9 / 16 },
+    { title: 'Mello x Plushies',    cat: 'Social Ad - Concept',        media: 'video', src: BASE2 + 'mello_v2.mp4', ratio: 9 / 16 },
+    { title: 'EcoSpark', cat: 'Social Video',          media: 'video', src: BASE2 + 'ecospark.mp4', ratio: 9 / 16 }, 
     { title: 'The Watch Avenue: Beyond Time - a short film',   cat: 'Concept Film',            media: 'video', src: BASE2 + 'watch_v.mp4' },
-    { title: 'Nasty Beast',   cat: 'Artist promo',            media: 'video', src: BASE + 'Nasty-Beast-Dance.mp4' },
-    { title: 'Mello: Picture Day',    cat: 'Social Ad - Concept',        media: 'video', src: BASE2 + 'mello_v1.mp4' },
+    { title: 'Nasty Beast',   cat: 'Artist promo',            media: 'video', src: BASE + 'Nasty-Beast-Dance.mp4', ratio: 9 / 16 },
+    { title: 'Mello: Picture Day',    cat: 'Social Ad - Concept',        media: 'video', src: BASE2 + 'mello_v1.mp4', ratio: 9 / 16 },
     { title: 'Inkbox Temporary Tattoo Pen',    cat: 'Product UGC - Concept',        media: 'video', src: BASE2 + 'inkbox1.mp4' },
   ];
 
