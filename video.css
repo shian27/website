@@ -155,3 +155,18 @@ body .vcard-title{ font-weight: 500; }   /* was 600 */
   .vgrid-social .card-play{ width: 40px; height: 40px; margin: -20px 0 0 -20px; }
   .vgrid-social .card-play::after{ left: 15px; top: 11px; border-left-width: 11px; border-top-width: 9px; border-bottom-width: 9px; }
 }
+
+/* ==========================================================================
+   DESKTOP TWEAK (900px and wider): slightly smaller page margins, bigger thumbnails, a touch more space between videos.
+   Phones and tablets are unchanged. These lines come last, so they override the older values above.
+   Before: margins clamp(80px, 13vw, 300px) | featured block 860px | social block 700px | gaps 56px 44px
+   ========================================================================== */
+@media (min-width: 900px){
+  body{ --edge: clamp(64px, 10vw, 240px); }                                                        /* page margins (smaller) */
+  .vgrid-featured{ max-width: 1080px; gap: 64px 52px; }                                            /* horizontal videos: bigger block, more space between */
+  .vgrid-social{ max-width: 900px; gap: 64px 52px; }                                               /* vertical videos: bigger block, more space between */
+  body > .vgrid-featured{ width: min(1080px, calc(100% - 2 * var(--edge))); }
+  body .vgrid-featured .vcard-title{ font-size: 1.05rem; }
+  body .vgrid-social .vcard-title{ font-size: 1rem; }
+  .reel-frame{ width: min(100%, 1080px, calc(var(--ar) * 80vh)); }                                 /* reel lines up with the featured block */
+}
