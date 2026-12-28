@@ -42,20 +42,20 @@ document.addEventListener('DOMContentLoaded', () => {
   // FEATURED: 4 projects (landscape by default)
   const FEATURED = [
     
-    { title: 'Stigma Ends With Me',           cat: 'Documentary',                  media: 'youtube', src: 'https://www.youtube.com/watch?v=dGIsE19TICg&t=4s' }, 
+    { title: 'JAYU Poetry Slam Highlights',           cat: 'Event',                  media: 'youtube', src: 'https://youtu.be/fyG4WUG-ZXQ' },
     { title: 'What is Citizen Science',     cat: 'Interviews',            media: 'youtube', src: 'https://www.youtube.com/watch?v=3hSFUdKtcpQ&t=37s' },
-    { title: '2nd International Conference on Forest Therapy - UBC',           cat: 'Conference',                  media: 'youtube', src: 'https://youtu.be/XHPO4dJtEaM' }, 
+    { title: 'Stigma Ends With Me',           cat: 'Documentary',                  media: 'youtube', src: 'https://www.youtube.com/watch?v=dGIsE19TICg&t=4s' }, 
     
     { title: 'Advancing Comprehensive Sexuality Education - Ottawa',     cat: 'Conference',            media: 'youtube', src: 'https://www.youtube.com/watch?v=hzuE_k_lenQ' },
-    { title: 'Workshop in Action',           cat: 'Performance Video',                  media: 'youtube', src: 'https://youtu.be/xsxEstL7C60' }, 
-    { title: 'JAYU Poetry Slam Highlights',           cat: 'Event Highlights',                  media: 'youtube', src: 'https://youtu.be/fyG4WUG-ZXQ' }, 
+    { title: 'Workshop in Action',           cat: 'Workshop',                  media: 'youtube', src: 'https://youtu.be/xsxEstL7C60' }, 
+    { title: '2nd International Conference on Forest Therapy - UBC',           cat: 'Conference',                  media: 'youtube', src: 'https://youtu.be/XHPO4dJtEaM' },  
     
-    { title: 'How To Activity',                cat: 'Educational Social',                     media: 'youtube',   src: 'https://www.youtube.com/watch?v=L4UIccbI4HM' },
+    { title: 'How To Activity',                cat: 'Educational',                     media: 'youtube',   src: 'https://www.youtube.com/watch?v=L4UIccbI4HM' },
     { title: 'The Watch Avenue: Beyond Time - a short film',              cat: 'Product Film - Concept',           media: 'video', src: BASE2 + 'watch_small.mp4' },
-    { title: 'Toronto Youth Poetry Slam',     cat: 'Event Highlights',            media: 'youtube', src: 'https://youtu.be/twhl9PNfvm0' },
+    { title: 'Toronto Youth Poetry Slam',     cat: 'Event',            media: 'youtube', src: 'https://youtu.be/twhl9PNfvm0' },
     
     { title: 'Scion',           cat: 'Music Film',                  media: 'youtube', src: 'https://www.youtube.com/watch?v=q5TvFIaJNUw' }, 
-    { title: 'Shatter',           cat: 'Performance Video',                  media: 'youtube', src: 'https://www.youtube.com/watch?v=tPTjn0QMPFU' }, 
+    { title: 'Shatter',           cat: 'Performance',                  media: 'youtube', src: 'https://www.youtube.com/watch?v=tPTjn0QMPFU' }, 
     { title: 'Travel Vlog',           cat: 'Lifestyle',                  media: 'youtube', src: 'https://youtu.be/uW_S6QePdiY' }, 
     
   ];
