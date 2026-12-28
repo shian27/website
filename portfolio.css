@@ -457,3 +457,20 @@ body .job-role{ font-weight: 500; }             /* was 600 */
 body .section-sub strong{ font-weight: 500; }   /* was 600 */
 body .project-links{ font-weight: 400; }        /* was 500 */
 body .contact-form input, body .contact-form textarea{ font-weight: 300; }   /* was 400 */
+
+/* ===== RESUME: "Other experience" list and "Skills & tools" (short, clean) ===== */
+.res-title-sub{ margin-top: 48px; }
+.res-list{ list-style:none; margin: 14px 0 0; padding: 0; }
+.res-list li{ display:flex; flex-direction:column; gap: 2px; padding: 9px 0; color: var(--soft); font-size: .92rem; line-height: 1.5; }
+.res-list li strong{ color: var(--ink); font-weight: 500; }
+.res-list .res-date{ color: var(--muted); font-size: .85rem; }
+.skills{ margin: 14px 0 0; padding: 0; }
+.skills > div{ display:flex; flex-direction:column; gap: 2px; padding: 9px 0; }
+.skills dt{ color: var(--ink); font-weight: 500; font-size: .92rem; }
+.skills dd{ margin: 0; color: var(--soft); font-size: .92rem; line-height: 1.6; }
+@media (min-width: 700px){
+  .res-list li{ flex-direction:row; justify-content:space-between; align-items:baseline; gap: 28px; }
+  .res-list .res-date{ white-space: nowrap; }
+  .skills > div{ flex-direction:row; gap: 28px; }
+  .skills dt{ flex: 0 0 150px; }
+}
