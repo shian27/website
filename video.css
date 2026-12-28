@@ -126,3 +126,32 @@ body .video-title, body .vsection-head h2, body .video-connect h2, body h1, body
 
 /* ===== LIGHTER BODY WEIGHTS (video page) ===== */
 body .vcard-title{ font-weight: 500; }   /* was 600 */
+
+/* ==========================================================================
+   VIDEO GRIDS: smaller thumbnails, more empty space.
+   Phones: 2 videos side by side (both the horizontal and the vertical ones).
+   Desktop (900px+): 3 videos per row for both. Page margins are unchanged.
+   Earlier values: featured was 1 column on phones / 2 on desktop; social was 2 on phones / 4 on desktop.
+   ========================================================================== */
+.vgrid-featured{ grid-template-columns: repeat(2, minmax(0,1fr)); gap: 30px 14px; }      /* phones: 2 side by side */
+.vgrid-featured .vcard-title{ font-size: .86rem; }
+.vgrid-featured .vcard-cat{ font-size: .66rem; letter-spacing: .1em; }
+.vgrid-featured .card-play{ width: 38px; height: 38px; margin: -19px 0 0 -19px; }
+.vgrid-featured .card-play::after{ left: 15px; top: 11px; border-left-width: 11px; border-top-width: 8px; border-bottom-width: 8px; }
+
+@media (min-width: 700px){
+  .vgrid-featured{ gap: 44px 24px; }
+  .vgrid-social{ gap: 44px 24px; }
+}
+@media (min-width: 900px){
+  .vgrid-featured{ grid-template-columns: repeat(3, minmax(0,1fr)); max-width: 860px; gap: 56px 44px; }   /* 3 per row, narrower block = smaller thumbnails */
+  .vgrid-social{ grid-template-columns: repeat(3, minmax(0,1fr)); max-width: 700px; gap: 56px 44px; }     /* 3 per row */
+  body > .vgrid-featured{ width: min(860px, calc(100% - 2 * var(--edge))); }
+  body .vgrid-featured .vcard-title{ font-size: 1rem; }
+  body .vgrid-featured .vcard-cat{ font-size: .72rem; }
+  body .vgrid-social .vcard-title{ font-size: .95rem; }
+  .vgrid-featured .card-play{ width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+  .vgrid-featured .card-play::after{ left: 18px; top: 13px; border-left-width: 13px; border-top-width: 10px; border-bottom-width: 10px; }
+  .vgrid-social .card-play{ width: 40px; height: 40px; margin: -20px 0 0 -20px; }
+  .vgrid-social .card-play::after{ left: 15px; top: 11px; border-left-width: 11px; border-top-width: 9px; border-bottom-width: 9px; }
+}
