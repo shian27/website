@@ -72,9 +72,9 @@ document.addEventListener('DOMContentLoaded', () => {
     { title: 'EcoSpark', cat: 'Social Video',          media: 'video', src: BASE2 + 'ecospark.mp4', ratio: 9 / 16 }, 
     { title: 'October', cat: 'Artist promo', media: 'video', src: BASE2 + 'oct_v2.mp4', ratio: 9 / 16 },
     
-    { title: 'Nasty Beast',   cat: 'Artist promo',            media: 'video', src: BASE + 'Nasty-Beast-Dance.mp4', ratio: 9 / 16 },
-    { title: 'Mello: Picture Day',    cat: 'Social Ad - Concept',        media: 'video', src: BASE2 + 'mello_v1.mp4', ratio: 9 / 16 },
-    { title: 'Inkbox Temporary Tattoo Pen',    cat: 'Product UGC - Concept',        media: 'video', src: BASE2 + 'inkbox1.mp4' },
+    //{ title: 'Nasty Beast',   cat: 'Artist promo',            media: 'video', src: BASE + 'Nasty-Beast-Dance.mp4', ratio: 9 / 16 },
+    //{ title: 'Mello: Picture Day',    cat: 'Social Ad - Concept',        media: 'video', src: BASE2 + 'mello_v1.mp4', ratio: 9 / 16 },
+    //{ title: 'Inkbox Temporary Tattoo Pen',    cat: 'Product UGC - Concept',        media: 'video', src: BASE2 + 'inkbox1.mp4' },
   ];
 
   const LANDSCAPE = 16 / 9, PORTRAIT = 9 / 16;
